@@ -338,7 +338,8 @@ a:hover .arrow { transform: translate(3px,-2px); }
 .scroll-progress-fill { display: block; width: 100%; height: 100%; background: var(--gold-light); transform: scaleX(0); transform-origin: left; }
 .scroll-progress-label { position: fixed; z-index: 90; right: 19px; bottom: 25px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: rgba(233,229,220,.57); font-size: 6px; font-weight: 700; letter-spacing: .16em; pointer-events: none; }
 .scroll-progress-label strong { color: var(--gold-light); font: 500 17px var(--serif); }
-.cursor-lens { position: fixed; z-index: 250; top: 0; left: 0; width: 13px; height: 13px; display: grid; place-items: center; border: 1px solid rgba(233,229,220,.55); border-radius: 50%; color: var(--ink); background: rgba(196,173,126,.05); opacity: 0; pointer-events: none; transform: translate(-50%,-50%); }
+.cursor-lens { position: fixed; z-index: 250; top: 0; left: 0; width: 13px; height: 13px; display: grid; place-items: center; border: 1px solid rgba(233,229,220,.55); border-radius: 50%; color: var(--ink); background: rgba(196,173,126,.05); opacity: 0; pointer-events: none; transform: translate(-50%,-50%); transition: opacity .2s ease,width .2s ease,height .2s ease,background .2s ease; }
+.cursor-lens.is-visible { opacity: 1; }
 .cursor-lens span { font-size: 7px; font-weight: 700; letter-spacing: .1em; }
 .cursor-lens.is-hovering { width: 42px; height: 42px; background: rgba(196,173,126,.18); }
 .cursor-lens.is-active { width: 64px; height: 64px; border-color: var(--gold-light); color: var(--paper); background: rgba(16,16,14,.55); opacity: 1; }
