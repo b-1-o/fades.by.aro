@@ -1,290 +1,385 @@
-import { useEffect, useState } from "react";
-import SplitText from "./components/SplitText";
-import SpotlightCard from "./components/SpotlightCard";
-import BarberToolsScene from "./components/BarberToolsScene";
-import ScissorDivider from "./components/ScissorDivider";
+import { useEffect, useRef, useState } from "react";
+import ScissorTransition from "./components/ScissorTransition";
 
-const PHONE_DISPLAY = "(747) 216-9444";
+const PHONE = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
-const INSTAGRAM_URL = "https://www.instagram.com/fades.by.aro/";
-const BOOKING_URL = "https://booksy.com/en-us/1305594_oldcut_barber-shop_134655_los-angeles";
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=12911+Sherman+Way%2C+North+Hollywood%2C+CA+91605";
+const INSTAGRAM = "https://www.instagram.com/fades.by.aro/";
+const BOOKING = "https://booksy.com/en-us/1305594_oldcut_barber-shop_134655_los-angeles";
+const MAPS = "https://www.google.com/maps/search/?api=1&query=12911+Sherman+Way%2C+North+Hollywood%2C+CA+91605";
 
-function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+const photos = {
+  hero: "https://images.pexels.com/photos/9992817/pexels-photo-9992817.jpeg?auto=compress&cs=tinysrgb&w=1800",
+  scissors: "https://images.pexels.com/photos/7447150/pexels-photo-7447150.jpeg?auto=compress&cs=tinysrgb&w=1500",
+  detail: "https://images.pexels.com/photos/10775080/pexels-photo-10775080.jpeg?auto=compress&cs=tinysrgb&w=1500",
+  interior: "https://images.pexels.com/photos/7518728/pexels-photo-7518728.jpeg?auto=compress&cs=tinysrgb&w=1500",
+  razor: "https://images.pexels.com/photos/7697280/pexels-photo-7697280.jpeg?auto=compress&cs=tinysrgb&w=1500",
+};
+
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
-    <svg viewBox="0 0 18 18" aria-hidden="true" className="arrow-icon">
-      {diagonal ? <path d="M4 14 14 4M5 4h9v9" /> : <path d="M2.5 9h12m-5-5 5 5-5 5" />}
+    <svg className="arrow" viewBox="0 0 20 20" aria-hidden="true">
+      {diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M2.5 10h14m-5.5-5.5L16.5 10 11 15.5" />}
     </svg>
   );
 }
 
-function InstagramIcon() {
+function Wordmark() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle className="instagram-dot" cx="17.5" cy="6.8" r="1" />
-    </svg>
+    <a className="wordmark" href="#top" aria-label="Aro the Barber — home">
+      <span className="wordmark-symbol">A<span>.</span></span>
+      <span className="wordmark-name">ARO <i>THE BARBER</i></span>
+    </a>
   );
 }
 
-function Mark() {
-  return <span className="brand-mark" aria-hidden="true"><span>A</span><i /></span>;
+function PhotoFrame({
+  src,
+  alt,
+  className = "",
+  label,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <figure className={("photo-frame " + className).trim()}>
+      <img src={src} alt={alt} loading="lazy" />
+      <span className="photo-grain" aria-hidden="true" />
+      {label ? <figcaption>{label}</figcaption> : null}
+    </figure>
+  );
 }
 
 const services = [
-  { number: "01", name: "The haircut", description: "A clean, tailored cut with a finish that fits you.", duration: "40 MIN", price: "$40" },
-  { number: "02", name: "Haircut + beard", description: "The full reset. Sharp cut, shaped beard, clean lines.", duration: "60 MIN", price: "$60" },
-];
-
-const craftNotes = [
-  { number: "01", title: "The consultation", text: "We start with your style, your routine and the look you're after." },
-  { number: "02", title: "The details", text: "Balanced shape, clean edges and a fade that blends properly." },
-  { number: "03", title: "The finish", text: "A final check from every angle before you leave the chair." },
-];
+  { id: "haircut", number: "01", name: "The haircut", detail: "A considered cut. Clean shape, balanced texture, precise finish.", time: "40 MIN", price: "$40" },
+  { id: "beard", number: "02", name: "Haircut + beard", detail: "The complete reset. A tailored haircut with a carefully shaped beard.", time: "60 MIN", price: "$60" },
+] as const;
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selected, setSelected] = useState<"haircut" | "beard">("haircut");
+  const railRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
-      return;
+    const reveal = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      reveal.forEach((element) => element.classList.add("is-in"));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -55px 0px" });
+      reveal.forEach((element) => observer.observe(element));
+      return () => observer.disconnect();
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+  }, []);
+
+  useEffect(() => {
+    const image = document.querySelector<HTMLElement>(".hero-photo img");
+    if (!image || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const offset = Math.min(window.scrollY * 0.12, 90);
+        image.style.transform = "translate3d(0," + offset + "px,0) scale(1.08)";
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const moveRail = (direction: -1 | 1) => {
+    railRef.current?.scrollBy({ left: direction * 440, behavior: "smooth" });
+  };
+
+  const selectedService = services.find((service) => service.id === selected) ?? services[0];
+
   return (
     <div className="site-shell">
-      <div className="announcement">
-        <span className="announcement-dot" />
-        NORTH HOLLYWOOD, CALIFORNIA
-        <span className="announcement-divider">/</span>
-        THE CHAIR IS WAITING
-        <a href={PHONE_LINK}>CALL ARO <ArrowIcon diagonal /></a>
+      <div className="topline">
+        <span>LOS ANGELES / NORTH HOLLYWOOD</span>
+        <span className="topline-center"><i /> BY APPOINTMENT</span>
+        <a href={PHONE_LINK}>CALL {PHONE}</a>
       </div>
 
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Aro the Barber home" onClick={closeMenu}>
-          <Mark />
-          <span className="brand-copy"><strong>ARO</strong><small>THE BARBER</small></span>
-        </a>
+        <Wordmark />
         <button
-          className={"menu-toggle" + (menuOpen ? " is-open" : "")}
           type="button"
+          className={"menu-toggle" + (menuOpen ? " is-open" : "")}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenuOpen((value) => !value)}
         >
           <span /><span />
         </button>
-        <nav className={"main-nav" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
-          <a href="#craft" onClick={closeMenu}>THE CRAFT</a>
+        <nav className={"navigation" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
+          <a href="#approach" onClick={closeMenu}>APPROACH</a>
           <a href="#services" onClick={closeMenu}>SERVICES</a>
-          <a href="#work" onClick={closeMenu}>THE WORK</a>
-          <a href="#location" onClick={closeMenu}>LOCATION</a>
-          <a className="nav-book" href={BOOKING_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            BOOK ARO <ArrowIcon diagonal />
+          <a href="#journal" onClick={closeMenu}>THE CRAFT</a>
+          <a href="#visit" onClick={closeMenu}>FIND US</a>
+          <a className="nav-appointment" href={BOOKING} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            BOOK AN APPOINTMENT <Arrow diagonal />
           </a>
         </nav>
       </header>
 
       <main>
         <section className="hero" id="top">
-          <div className="hero-copy">
-            <div className="eyebrow hero-eyebrow" data-reveal><span className="eyebrow-line" />25 YEARS BEHIND THE CHAIR</div>
-            <h1 data-reveal aria-label="THE ART OF THE FADE.">
-              <span className="split-line"><SplitText text="THE ART" /></span>
-              <span className="split-line">OF THE <em className="shiny-word"><SplitText text="FADE." delay={220} /></em></span>
+          <div className="hero-heading">
+            <div className="eyebrow" data-reveal><span className="eyebrow-rule" /> ARO THE BARBER <span className="eyebrow-index">— 01 / 04</span></div>
+            <h1 data-reveal>
+              THE ART<br />
+              OF THE<br />
+              <em>FINISH.</em>
             </h1>
-            <p className="hero-intro" data-reveal>
-              Not just a haircut. A sharper version of you.
-              Precision cuts, clean blends and the kind of detail
-              you notice long after you leave the chair.
+            <p className="hero-description" data-reveal>
+              Twenty-five years behind the chair.
+              A personal approach to the details that make a cut yours.
             </p>
-            <div className="hero-actions" data-reveal>
-              <a className="button button-primary" href={BOOKING_URL} target="_blank" rel="noreferrer">BOOK YOUR CUT <ArrowIcon /></a>
-              <a className="text-link" href="#work">SEE THE WORK <span>↓</span></a>
-            </div>
-            <div className="hero-footnote" data-reveal>
-              <span className="footnote-index">01 / 03</span><span>ARO THE BARBER</span>
-              <span className="footnote-line" /><span>EST. EXPERIENCE · 25 YEARS</span>
-            </div>
-          </div>
-
-          <div className="hero-visual-wrap" data-reveal>
-            <BarberToolsScene />
-          </div>
-
-          <div className="hero-background-number" aria-hidden="true">A</div>
-          <div className="hero-scroll"><span className="scroll-wheel" />SCROLL TO EXPLORE</div>
-        </section>
-
-        <section className="ticker" aria-label="Barbering specialties">
-          <div className="ticker-track">
-            {[0, 1].map((item) => (
-              <div className="ticker-group" key={item} aria-hidden={item === 1}>
-                <span>PRECISION FADES</span><i>✳</i><span>CLEAN LINES</span><i>✳</i>
-                <span>BEARD WORK</span><i>✳</i><span>BUILT DIFFERENT</span><i>✳</i>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <ScissorDivider />
-
-        <section className="craft-section section-pad" id="craft">
-          <div className="section-kicker" data-reveal><span>01 — THE APPROACH</span><span>EXPERIENCE MEETS DETAIL</span></div>
-          <div className="craft-layout">
-            <div className="craft-heading" data-reveal>
-              <h2>GOOD STYLE<br />IS <em>PERSONAL.</em></h2>
-              <p>
-                Aro has spent 25 years learning that the best cut is never
-                one-size-fits-all. It starts with listening, then comes down
-                to patience, control and a steady hand.
-              </p>
-              <a className="underlined-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">GET TO KNOW THE WORK <ArrowIcon diagonal /></a>
-            </div>
-            <div className="craft-notes">
-              {craftNotes.map((note) => (
-                <article className="craft-note" key={note.number} data-reveal>
-                  <span className="note-number">{note.number}</span>
-                  <div><h3>{note.title}</h3><p>{note.text}</p></div>
-                  <span className="note-plus">↗</span>
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="years-stamp" data-reveal>
-            <span className="stamp-small">A QUARTER CENTURY</span><strong>25</strong>
-            <span className="stamp-large">YEARS</span><span className="stamp-small">OF CRAFT & CHARACTER</span>
-          </div>
-        </section>
-
-        <ScissorDivider />
-
-        <section className="services-section section-pad" id="services">
-          <div className="section-kicker" data-reveal><span>02 — THE MENU</span><span>STRAIGHTFORWARD. NO SURPRISES.</span></div>
-          <div className="services-heading" data-reveal>
-            <div><h2>YOUR CUT.<br /><em>YOUR CALL.</em></h2></div>
-            <p>Choose your service, lock in your time and leave the rest to Aro.</p>
-          </div>
-          <div className="service-list">
-            {services.map((service) => (
-              <SpotlightCard className="service-spotlight" key={service.number}>
-                <a className="service-row" href={BOOKING_URL} target="_blank" rel="noreferrer" data-reveal>
-                  <span className="service-number">{service.number}</span>
-                  <span className="service-main"><strong>{service.name}</strong><small>{service.description}</small></span>
-                  <span className="service-duration">{service.duration}</span>
-                  <span className="service-price">{service.price}</span>
-                  <span className="service-arrow"><ArrowIcon diagonal /></span>
-                </a>
-              </SpotlightCard>
-            ))}
-          </div>
-          <div className="service-note" data-reveal>
-            <span className="service-note-mark">i</span>
-            <p>Prices and availability are shown on Booksy. Select Aro when choosing your barber.</p>
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer">VIEW BOOKING <ArrowIcon diagonal /></a>
-          </div>
-        </section>
-
-        <ScissorDivider />
-
-        <section className="work-section section-pad" id="work">
-          <div className="section-kicker" data-reveal><span>03 — THE WORK</span><span>STRAIGHT FROM THE CHAIR</span></div>
-          <div className="work-layout">
-            <div className="work-copy" data-reveal>
-              <span className="work-overline"><span /> THE LATEST CUTS</span>
-              <h2>LET THE<br /><em>WORK TALK.</em></h2>
-              <p>
-                Every head is different. Every finish should be intentional.
-                Browse Aro's actual client cuts, transformations and recent
-                work directly on Instagram.
-              </p>
-              <a className="button button-light" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-                <InstagramIcon /> VIEW ARO'S INSTAGRAM <ArrowIcon diagonal />
+            <div className="hero-links" data-reveal>
+              <a className="button button-gold" href={BOOKING} target="_blank" rel="noreferrer">
+                RESERVE YOUR CHAIR <Arrow diagonal />
               </a>
-              <span className="work-handle">@FADES.BY.ARO</span>
+              <a className="quiet-link" href="#approach">DISCOVER ARO <span>↓</span></a>
             </div>
-            <a className="instagram-feature" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Open Aro's Instagram portfolio">
-              <div className="instagram-glow" /><div className="instagram-mark"><InstagramIcon /></div>
-              <span className="ig-topline">FOLLOW THE CRAFT</span>
-              <strong>THE<br />FRESH<br /><em>FINISH.</em></strong>
-              <span className="ig-bottomline">@FADES.BY.ARO <ArrowIcon diagonal /></span>
-              <div className="ig-orbit ig-orbit-a" /><div className="ig-orbit ig-orbit-b" />
+            <div className="hero-foot">
+              <span>25 YEARS OF CRAFT</span>
+              <span className="hero-foot-line" />
+              <span>EST. NORTH HOLLYWOOD, CA</span>
+            </div>
+          </div>
+
+          <div className="hero-visual" data-reveal>
+            <div className="hero-photo photo-frame">
+              <img src={photos.hero} alt="Close-up editorial photograph of a barber shaping a haircut with clippers" fetchPriority="high" />
+              <span className="photo-grain" aria-hidden="true" />
+              <div className="hero-photo-overlay" />
+              <div className="hero-photo-top">
+                <span>THE BARBER'S POINT OF VIEW</span>
+                <span>NO. 001</span>
+              </div>
+              <div className="hero-photo-bottom">
+                <span>PRECISION IN EVERY DETAIL</span>
+                <span className="photo-coordinate">34° 11' N</span>
+              </div>
+            </div>
+            <div className="hero-side-caption">A PERSONAL STANDARD. NEVER A TEMPLATE.</div>
+            <div className="hero-index">01 <i>/</i> 04</div>
+          </div>
+
+          <div className="hero-side-vertical">ARO — MASTER BARBER — NORTH HOLLYWOOD</div>
+        </section>
+
+        <div className="scissor-break"><ScissorTransition /><span>THE CRAFT IS IN THE DETAILS</span></div>
+
+        <section className="approach section-cream" id="approach">
+          <div className="section-meta" data-reveal>
+            <span>01 — A POINT OF VIEW</span>
+            <span>EXPERIENCE / INTENTION / DETAIL</span>
+          </div>
+          <div className="approach-grid">
+            <div className="approach-title" data-reveal>
+              <span className="overline">NOT JUST A HAIRCUT</span>
+              <h2>Good style<br />is <em>personal.</em></h2>
+            </div>
+            <div className="approach-copy" data-reveal>
+              <p className="approach-lead">
+                The best cut doesn't ask for attention.
+                It earns it.
+              </p>
+              <p>
+                Aro brings 25 years of experience to every appointment.
+                The process is straightforward: understand the person,
+                respect the details and make the finish feel effortless.
+              </p>
+              <a className="ink-link" href={INSTAGRAM} target="_blank" rel="noreferrer">
+                GET TO KNOW THE WORK <Arrow diagonal />
+              </a>
+            </div>
+          </div>
+          <div className="approach-image-row">
+            <PhotoFrame
+              src={photos.scissors}
+              alt="Editorial close-up of a barber using scissors and comb"
+              className="approach-photo"
+              label="THE DISCIPLINE OF A PRECISE CUT"
+            />
+            <div className="experience-note" data-reveal>
+              <span className="experience-number">25</span>
+              <span className="experience-years">YEARS</span>
+              <span className="experience-rule" />
+              <p>Built through repetition.<br />Refined through experience.</p>
+              <span className="experience-foot">ARO THE BARBER / 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <div className="scissor-break scissor-break-dark"><ScissorTransition /><span>THE SERVICE, WITHOUT THE NOISE</span></div>
+
+        <section className="services section-dark" id="services">
+          <div className="section-meta" data-reveal>
+            <span>02 — THE MENU</span>
+            <span>SELECT YOUR SERVICE</span>
+          </div>
+          <div className="services-intro" data-reveal>
+            <div>
+              <span className="overline">THE ESSENTIALS</span>
+              <h2>Considered<br /><em>from start to finish.</em></h2>
+            </div>
+            <p>Two focused services. The same attention to detail in every appointment.</p>
+          </div>
+
+          <div className="service-layout">
+            <div className="service-photo-wrap" data-reveal>
+              <PhotoFrame src={photos.detail} alt="Monochrome close-up of a barber refining a fade" className="service-photo" label="THE FINER DETAILS" />
+              <span className="service-photo-index">STUDY 02 / FORM & FINISH</span>
+            </div>
+
+            <div className="service-selector" data-reveal>
+              {services.map((service) => (
+                <button
+                  type="button"
+                  className={"service-option" + (selected === service.id ? " is-selected" : "")}
+                  key={service.id}
+                  onClick={() => setSelected(service.id)}
+                  aria-pressed={selected === service.id}
+                >
+                  <span className="service-option-number">{service.number}</span>
+                  <span className="service-option-main">
+                    <strong>{service.name}</strong>
+                    <small>{service.detail}</small>
+                  </span>
+                  <span className="service-option-price">{service.price}</span>
+                  <span className="service-option-state">{selected === service.id ? "SELECTED" : "+"}</span>
+                </button>
+              ))}
+              <div className="service-summary">
+                <div className="service-summary-meta"><span>YOUR SELECTION</span><span>{selectedService.time}</span></div>
+                <div className="service-summary-row">
+                  <strong>{selectedService.name}</strong>
+                  <span>{selectedService.price}</span>
+                </div>
+                <a className="button button-gold service-book" href={BOOKING} target="_blank" rel="noreferrer">
+                  CONTINUE TO BOOKSY <Arrow diagonal />
+                </a>
+                <p>Choose Aro when confirming your barber on Booksy.</p>
+              </div>
+              <div className="service-footnote">PRICING SHOWN FROM ARO'S BOOKING LISTING. AVAILABILITY IS CONFIRMED ON BOOKSY.</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="journal section-dark" id="journal">
+          <div className="section-meta" data-reveal>
+            <span>03 — THE CRAFT</span>
+            <span>AN EDITORIAL STUDY</span>
+          </div>
+          <div className="journal-heading" data-reveal>
+            <h2>Look closer.</h2>
+            <div className="rail-controls">
+              <button type="button" aria-label="Previous photographs" onClick={() => moveRail(-1)}>←</button>
+              <button type="button" aria-label="Next photographs" onClick={() => moveRail(1)}>→</button>
+            </div>
+          </div>
+          <div className="journal-rail" ref={railRef}>
+            <a className="journal-card journal-card-wide" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.razor} alt="Editorial photograph of a barber's hands working with scissors" loading="lazy" />
+              <span className="journal-card-number">01 / TECHNIQUE</span>
+              <span className="journal-card-caption">The quiet confidence<br />of a clean finish.</span>
+              <span className="journal-card-arrow"><Arrow diagonal /></span>
+            </a>
+            <a className="journal-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.interior} alt="Editorial photograph of a barbershop interior" loading="lazy" />
+              <span className="journal-card-number">02 / ATMOSPHERE</span>
+              <span className="journal-card-caption">A place to take<br />your time.</span>
+              <span className="journal-card-arrow"><Arrow diagonal /></span>
+            </a>
+            <a className="journal-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.detail} alt="Editorial black and white close-up of clipper work" loading="lazy" />
+              <span className="journal-card-number">03 / PRECISION</span>
+              <span className="journal-card-caption">Every line<br />has a reason.</span>
+              <span className="journal-card-arrow"><Arrow diagonal /></span>
             </a>
           </div>
-          <p className="portfolio-note" data-reveal><span className="portfolio-note-dot" />REAL CLIENT WORK IS SHARED ON ARO'S INSTAGRAM PROFILE.</p>
+          <div className="journal-disclaimer" data-reveal>
+            <span className="journal-disclaimer-line" />
+            <p>EDITORIAL PHOTOGRAPHY. ARO'S ACTUAL CLIENT WORK IS AVAILABLE ON HIS INSTAGRAM.</p>
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer">VIEW @FADES.BY.ARO <Arrow diagonal /></a>
+          </div>
         </section>
 
-        <ScissorDivider />
-
-        <section className="booking-band">
-          <div className="booking-band-inner" data-reveal>
-            <div><span className="booking-overline">YOUR NEXT CUT STARTS HERE</span><h2>TAKE A<br /><em>SEAT.</em></h2></div>
-            <div className="booking-band-action">
-              <p>25 years of experience. One chair. Your next great cut.</p>
-              <a className="button button-primary" href={BOOKING_URL} target="_blank" rel="noreferrer">BOOK WITH ARO <ArrowIcon diagonal /></a>
-              <a className="booking-call" href={PHONE_LINK}>OR CALL {PHONE_DISPLAY}</a>
-            </div>
+        <section className="appointment">
+          <div className="appointment-bg" />
+          <div className="appointment-content" data-reveal>
+            <span className="overline">YOUR TIME. YOUR CHAIR.</span>
+            <h2>Make room<br />for a <em>better cut.</em></h2>
+            <p>25 years of experience. One focused appointment at a time.</p>
+            <a className="button button-ivory" href={BOOKING} target="_blank" rel="noreferrer">
+              RESERVE YOUR APPOINTMENT <Arrow diagonal />
+            </a>
           </div>
-          <div className="booking-band-watermark" aria-hidden="true">ARO</div>
+          <div className="appointment-side">NORTH HOLLYWOOD / CALIFORNIA</div>
         </section>
 
-        <ScissorDivider />
-
-        <section className="location-section section-pad" id="location">
-          <div className="section-kicker" data-reveal><span>04 — FIND THE CHAIR</span><span>NORTH HOLLYWOOD, CA</span></div>
-          <div className="location-layout">
-            <div className="location-copy" data-reveal>
-              <span className="location-label">COME THROUGH</span>
-              <h2>RIGHT<br /><em>THIS WAY.</em></h2>
-              <address>OLDCUT<br />12911 Sherman Way<br />North Hollywood, CA 91605</address>
-              <a className="underlined-link" href={MAPS_URL} target="_blank" rel="noreferrer">GET DIRECTIONS <ArrowIcon diagonal /></a>
-            </div>
-            <div className="location-card" data-reveal>
-              <div className="map-art" aria-hidden="true">
-                <div className="map-grid" /><div className="map-road road-one" /><div className="map-road road-two" /><div className="map-road road-three" />
-                <div className="map-pin"><span /></div>
-                <span className="map-label map-label-one">SHERMAN WAY</span>
-                <span className="map-label map-label-two">NORTH HOLLYWOOD</span>
-                <span className="map-coordinates">34.20° N / 118.40° W</span>
-              </div>
-              <div className="location-card-footer">
-                <span>12911 SHERMAN WAY</span><a href={MAPS_URL} target="_blank" rel="noreferrer">OPEN MAPS <ArrowIcon diagonal /></a>
-              </div>
-            </div>
+        <section className="visit section-cream" id="visit">
+          <div className="section-meta" data-reveal>
+            <span>04 — FIND ARO</span>
+            <span>12911 SHERMAN WAY</span>
           </div>
-          <div className="contact-strip">
-            <span>READY WHEN YOU ARE.</span>
-            <a href={PHONE_LINK}>{PHONE_DISPLAY} <ArrowIcon diagonal /></a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@FADES.BY.ARO <ArrowIcon diagonal /></a>
+          <div className="visit-grid">
+            <div className="visit-heading" data-reveal>
+              <span className="overline">THE ADDRESS</span>
+              <h2>Come<br /><em>through.</em></h2>
+              <address>
+                OLDCUT<br />
+                12911 Sherman Way<br />
+                North Hollywood, CA 91605
+              </address>
+              <a className="ink-link" href={MAPS} target="_blank" rel="noreferrer">
+                DIRECTIONS TO THE SHOP <Arrow diagonal />
+              </a>
+            </div>
+            <div className="visit-details" data-reveal>
+              <div className="visit-photo">
+                <img src={photos.interior} alt="Editorial image of a classic barber shop interior" loading="lazy" />
+                <span>OLDCUT / NORTH HOLLYWOOD</span>
+              </div>
+              <div className="visit-contact">
+                <span>BOOKINGS & ENQUIRIES</span>
+                <a href={PHONE_LINK}>{PHONE} <Arrow diagonal /></a>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer">@FADES.BY.ARO <Arrow diagonal /></a>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <a className="footer-brand" href="#top"><Mark /><span>ARO<span>THE BARBER</span></span></a>
-        <span className="footer-copy">© {new Date().getFullYear()} ARO THE BARBER. ALL RIGHTS RESERVED.</span>
-        <a className="back-top" href="#top">BACK TO TOP ↑</a>
+      <footer className="footer">
+        <Wordmark />
+        <span className="footer-note">PRECISION IS A PRACTICE.</span>
+        <span className="footer-copy">© {new Date().getFullYear()} ARO THE BARBER</span>
+        <a href="#top" className="back-top">BACK TO TOP ↑</a>
       </footer>
 
-      <div className="mobile-book-bar">
-        <a href={PHONE_LINK} className="mobile-call" aria-label="Call Aro"><span>CALL</span><strong>ARO</strong></a>
-        <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="mobile-book">BOOK YOUR CUT <ArrowIcon diagonal /></a>
+      <div className="mobile-booking">
+        <a href={PHONE_LINK} className="mobile-call">CALL ARO</a>
+        <a href={BOOKING} target="_blank" rel="noreferrer" className="mobile-book">BOOK AN APPOINTMENT <Arrow diagonal /></a>
       </div>
     </div>
   );

@@ -1,72 +1,61 @@
-# Aro the Barber
+# ARO — The Barber
 
-A premium, mobile-first barber website for **Aro the Barber** in North Hollywood, California.
+A premium editorial website for Aro the Barber in North Hollywood, California.
 
-## Included
+## Art direction
 
-- React + TypeScript + Vite
-- Responsive editorial layout with mobile booking bar
-- Lightweight CSS 3D tilt, orbit details, reveal transitions and animated marquee
-- Services and pricing sourced from Aro's Booksy listing
-- Direct call, Instagram and directions links
-- GitHub Actions workflow for GitHub Pages deployment
+- Near-black canvas and warm stone typography
+- Smoked oak / leather tones used as supporting material, not a dominant color
+- Aged brass details used sparingly
+- Editorial serif display typography paired with restrained sans-serif utility text
+- Real photography, asymmetric layout, deliberate negative space and calm transitions
+
+## Interactions
+
+- Scroll-triggered editorial reveals
+- Subtle scroll parallax on the hero photograph
+- Fine-line animated scissor transitions between chapters
+- Interactive service selection with a live booking summary
+- Horizontally draggable / button-controlled editorial photo rail
+- Responsive mobile navigation and fixed appointment action
+
+The fabricated 3D scissor / clipper models have been removed. The page now favors art-directed photography and quiet motion rather than cartoon-like procedural objects.
 
 ## Run locally
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 ## Build
 
-\`\`\`bash
+```bash
 npm run build
 npm run preview
-\`\`\`
+```
 
-## Publish with GitHub Pages
+## Publish
 
-1. Open **Settings → Pages** in this repository.
-2. Set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to \`main\` (or run the workflow manually from **Actions**).
+GitHub Pages is deployed from GitHub Actions. Push to `main` to publish.
 
-The workflow builds the site and publishes the \`dist\` directory. The Vite production base path is configured for \`https://b-1-o.github.io/fades.by.aro/\`.
+## Business details
 
-## Business details used
+- Aro the Barber
+- Phone: (747) 216-9444
+- OLDCUT, 12911 Sherman Way, North Hollywood, CA 91605
+- Instagram: https://www.instagram.com/fades.by.aro/
+- Booksy: https://booksy.com/en-us/1305594_oldcut_barber-shop_134655_los-angeles
+- Experience: 25 years (profile information supplied for this project)
+- Service prices shown: Haircut $40; Haircut + beard $60
 
-- **Name:** Aro the Barber
-- **Phone:** (747) 216-9444
-- **Address:** OLDCUT, 12911 Sherman Way, North Hollywood, CA 91605
-- **Instagram:** [@fades.by.aro](https://www.instagram.com/fades.by.aro/)
-- **Booking:** [OLDCUT on Booksy](https://booksy.com/en-us/1305594_oldcut_barber-shop_134655_los-angeles)
-- **Experience:** 25 years (provided profile information)
-- **Services listed for Aro on Booksy:** Haircut — $40; Haircut and beard trim — $60.
+## Photography note
 
-The large hero photograph is editorial imagery, not a photo of Aro or a claimed portfolio result. The portfolio section links visitors to Aro's Instagram so the actual client work stays attributed to the original profile. Replace the editorial hero image with an approved photo from Aro when one is supplied.
+The photographs are editorial stock images used to establish atmosphere and craft direction. They are not presented as Aro's own client results. Actual client work remains linked to Aro's Instagram.
 
-
-## React Bits-inspired effects
-
-This project uses small, locally-owned React components inspired by interaction patterns in the [React Bits library](https://reactbits.dev/get-started/index):
-
-- **SplitText-style hero reveal** — character-by-character entrance with blur, depth and stagger.
-- **Tilted Card-style hero visual** — pointer-driven 3D tilt and a soft moving glare; disabled for touch and reduced-motion users.
-- **Spotlight Card-style service rows** — a restrained cursor-following light on the service list.
-- **Soft Aurora-inspired hero ambience** — a slow, low-contrast red light field behind the composition.
-
-The implementations live in src/components. They are original project code rather than runtime imports from the React Bits registry, so the site adds no animation package or WebGL dependency. See the [React Bits component library](https://reactbits.dev/get-started/index) for the original inspiration and other available effects.
-
-
-## 3D direction and palette
-
-The visual system uses near-black, deep olive, smoked oak and restrained brass/gold.
-
-The hero now contains a real WebGL 3D scene built from Three.js geometry with React Three Fiber:
-- Custom stainless-steel barber scissors with brass pivot and olive handles.
-- A custom olive enamel clipper with metallic teeth and gold accents.
-- A smoked-oak display base with grain details.
-- Cursor-driven scene rotation and an open/close action for the scissors.
-- A lightweight animated scissor divider between content sections.
-
-React Three Fiber 9 is used with React 19. The 3D scene uses procedural geometry rather than a remote model download.
+Photo credits:
+- Gustavo Fring — https://www.pexels.com/photo/man-getting-his-hair-trimmed-7447150/
+- Alex Urezkov — https://www.pexels.com/photo/a-man-having-a-haircut-9992817/
+- Vitaly Gorbachev — https://www.pexels.com/photo/close-up-of-a-barber-work-10775080/
+- Pavel Danilyuk — https://www.pexels.com/photo/the-interior-of-a-barber-shop-7518728/
+- RDNE Stock project — https://www.pexels.com/photo/person-cutting-a-man-s-hair-using-scissors-7697280/
