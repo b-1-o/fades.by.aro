@@ -44,3 +44,15 @@ The workflow builds the site and publishes the \`dist\` directory. The Vite prod
 - **Services listed for Aro on Booksy:** Haircut — $40; Haircut and beard trim — $60.
 
 The large hero photograph is editorial imagery, not a photo of Aro or a claimed portfolio result. The portfolio section links visitors to Aro's Instagram so the actual client work stays attributed to the original profile. Replace the editorial hero image with an approved photo from Aro when one is supplied.
+
+
+## React Bits-inspired effects
+
+This project uses small, locally-owned React components inspired by interaction patterns in the [React Bits library](https://reactbits.dev/get-started/index):
+
+- **SplitText-style hero reveal** — character-by-character entrance with blur, depth and stagger.
+- **Tilted Card-style hero visual** — pointer-driven 3D tilt and a soft moving glare; disabled for touch and reduced-motion users.
+- **Spotlight Card-style service rows** — a restrained cursor-following light on the service list.
+- **Soft Aurora-inspired hero ambience** — a slow, low-contrast red light field behind the composition.
+
+The implementations live in src/components. They are original project code rather than runtime imports from the React Bits registry, so the site adds no animation package or WebGL dependency. See the [React Bits component library](https://reactbits.dev/get-started/index) for the original inspiration and other available effects.
