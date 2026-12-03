@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,382 +10,357 @@ export default function ScrollOrchestrator() {
     if (!root) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lenis = new Lenis({
-      anchors: true,
-      autoRaf: false,
-      duration: 1.05,
-      easing: (time: number) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
-      smoothWheel: true,
-      syncTouch: false,
-    });
-
-    const raf = (time: number) => lenis.raf(time * 1000);
-    const onLenisScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onLenisScroll);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cursor = root.querySelector<HTMLElement>(".cursor-lens");
-    const cursorX = cursor ? gsap.quickTo(cursor, "x", { duration: 0.22, ease: "power3.out" }) : null;
-    const cursorY = cursor ? gsap.quickTo(cursor, "y", { duration: 0.22, ease: "power3.out" }) : null;
+    const header = root.querySelector<HTMLElement>(".site-header");
+    const progressFill = root.querySelector<HTMLElement>(".scroll-progress-fill");
+    const progressValue = root.querySelector<HTMLElement>(".scroll-progress-value");
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+    let disposed = false;
+    let scrollFrame = 0;
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let activeSpotlight: HTMLElement | null = null;
+    let activeTilt: HTMLElement | null = null;
+    let activeMagnetic: HTMLElement | null = null;
 
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-spotlight]") : null;
-      if (target) {
-        const rect = target.getBoundingClientRect();
-        target.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
-        target.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
-        target.style.setProperty("--spot-opacity", "1");
-      }
+    const updateScrollUI = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
 
-      if (cursorX && cursorY) {
-        cursor?.classList.add("is-visible");
-        cursorX(event.clientX);
-        cursorY(event.clientY);
-      }
-    };
-
-    const onPointerOut = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-spotlight]") : null;
-      if (target && event.relatedTarget instanceof Node && !target.contains(event.relatedTarget)) {
-        target.style.setProperty("--spot-opacity", "0");
-      }
-    };
-
-    const onCursorEnter = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-cursor]") : null;
-      if (cursor && target) {
-        cursor.classList.add("is-active");
-        cursor.querySelector("span")!.textContent = target.dataset.cursor || "VIEW";
-      }
-      if (cursor && event.target instanceof Element && event.target.closest("a, button")) {
-        cursor.classList.add("is-hovering");
-      }
-    };
-
-    const onCursorLeave = (event: PointerEvent) => {
-      if (!cursor || !(event.target instanceof Element)) return;
-      const target = event.target.closest<HTMLElement>("[data-cursor]");
-      if (target && event.relatedTarget instanceof Node && !target.contains(event.relatedTarget)) {
-        cursor.classList.remove("is-active");
-        cursor.querySelector("span")!.textContent = "";
-      }
-      if (event.target.closest("a, button")) cursor.classList.remove("is-hovering");
-    };
-
-    root.addEventListener("pointermove", onPointerMove, { passive: true });
-    root.addEventListener("pointerout", onPointerOut);
-    root.addEventListener("pointerover", onCursorEnter);
-    root.addEventListener("pointerout", onCursorLeave);
-
-    const magneticCleanups: Array<() => void> = [];
-    const tiltCleanups: Array<() => void> = [];
-
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
-      document.body.classList.add("has-custom-cursor");
-
-      if (cursor) gsap.set(cursor, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
-
-      gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((element) => {
-        const xTo = gsap.quickTo(element, "x", { duration: 0.42, ease: "elastic.out(1, 0.45)" });
-        const yTo = gsap.quickTo(element, "y", { duration: 0.42, ease: "elastic.out(1, 0.45)" });
-
-        const move = (event: PointerEvent) => {
-          const rect = element.getBoundingClientRect();
-          xTo((event.clientX - rect.left - rect.width / 2) * 0.12);
-          yTo((event.clientY - rect.top - rect.height / 2) * 0.16);
-        };
-        const leave = () => {
-          xTo(0);
-          yTo(0);
-        };
-
-        element.addEventListener("pointermove", move);
-        element.addEventListener("pointerleave", leave);
-        magneticCleanups.push(() => {
-          element.removeEventListener("pointermove", move);
-          element.removeEventListener("pointerleave", leave);
-        });
+        if (progressFill) progressFill.style.transform = "scaleX(" + progress + ")";
+        if (progressValue) progressValue.textContent = Math.round(progress * 100).toString().padStart(2, "0");
+        header?.classList.toggle("is-scrolled", window.scrollY > 24);
       });
+    };
 
-      gsap.utils.toArray<HTMLElement>("[data-tilt]").forEach((element) => {
-        const rotateX = gsap.quickTo(element, "rotationX", { duration: 0.5, ease: "power3.out" });
-        const rotateY = gsap.quickTo(element, "rotationY", { duration: 0.5, ease: "power3.out" });
+    const revealNodes = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const mobilePanels = window.matchMedia("(max-width: 899px)").matches
+      ? Array.from(root.querySelectorAll<HTMLElement>("[data-story-panel]"))
+      : [];
+    const revealTargets = [...revealNodes, ...mobilePanels];
 
-        const move = (event: PointerEvent) => {
-          const rect = element.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - 0.5;
-          const y = (event.clientY - rect.top) / rect.height - 0.5;
-          rotateX(-y * 4.5);
-          rotateY(x * 5.5);
-        };
-        const leave = () => {
-          rotateX(0);
-          rotateY(0);
-        };
-
-        element.addEventListener("pointermove", move);
-        element.addEventListener("pointerleave", leave);
-        tiltCleanups.push(() => {
-          element.removeEventListener("pointermove", move);
-          element.removeEventListener("pointerleave", leave);
+    let revealObserver: IntersectionObserver | null = null;
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      revealTargets.forEach((element) => element.classList.add("is-revealed"));
+    } else {
+      revealTargets.forEach((element) => element.classList.add("reveal-pending"));
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          revealObserver?.unobserve(entry.target);
         });
-      });
+      }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+      revealTargets.forEach((element) => revealObserver?.observe(element));
+    }
+
+    const pointerMove = (event: PointerEvent) => {
+      if (!finePointer || event.pointerType === "touch") return;
+
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+
+      const target = event.target instanceof Element ? event.target : null;
+      const nextSpotlight = target?.closest<HTMLElement>("[data-spotlight]") ?? null;
+      const nextTilt = target?.closest<HTMLElement>("[data-tilt]") ?? null;
+      const nextMagnetic = target?.closest<HTMLElement>("[data-magnetic]") ?? null;
+
+      if (activeSpotlight && activeSpotlight !== nextSpotlight) {
+        activeSpotlight.style.setProperty("--spot-opacity", "0");
+      }
+      if (activeTilt && activeTilt !== nextTilt) {
+        activeTilt.style.setProperty("--tilt-x", "0deg");
+        activeTilt.style.setProperty("--tilt-y", "0deg");
+      }
+      if (activeMagnetic && activeMagnetic !== nextMagnetic) {
+        activeMagnetic.style.setProperty("--mag-x", "0px");
+        activeMagnetic.style.setProperty("--mag-y", "0px");
+      }
+
+      activeSpotlight = nextSpotlight;
+      activeTilt = nextTilt;
+      activeMagnetic = nextMagnetic;
+
+      if (activeSpotlight) activeSpotlight.style.setProperty("--spot-opacity", "1");
+
+      if (!pointerFrame) {
+        pointerFrame = requestAnimationFrame(() => {
+          pointerFrame = 0;
+
+          if (cursor) {
+            cursor.style.transform = "translate3d(" + pointerX + "px," + pointerY + "px,0) translate(-50%,-50%)";
+            cursor.classList.add("is-visible");
+          }
+
+          if (activeSpotlight) {
+            const rect = activeSpotlight.getBoundingClientRect();
+            activeSpotlight.style.setProperty("--spot-x", (pointerX - rect.left) + "px");
+            activeSpotlight.style.setProperty("--spot-y", (pointerY - rect.top) + "px");
+          }
+
+          if (activeTilt) {
+            const rect = activeTilt.getBoundingClientRect();
+            const x = (pointerX - rect.left) / Math.max(1, rect.width) - 0.5;
+            const y = (pointerY - rect.top) / Math.max(1, rect.height) - 0.5;
+            activeTilt.style.setProperty("--tilt-x", (-y * 3.2).toFixed(2) + "deg");
+            activeTilt.style.setProperty("--tilt-y", (x * 3.8).toFixed(2) + "deg");
+          }
+
+          if (activeMagnetic) {
+            const rect = activeMagnetic.getBoundingClientRect();
+            const x = pointerX - rect.left - rect.width / 2;
+            const y = pointerY - rect.top - rect.height / 2;
+            activeMagnetic.style.setProperty("--mag-x", (x * 0.08).toFixed(1) + "px");
+            activeMagnetic.style.setProperty("--mag-y", (y * 0.1).toFixed(1) + "px");
+          }
+        });
+      }
+    };
+
+    const pointerOver = (event: PointerEvent) => {
+      if (!finePointer || !(event.target instanceof Element)) return;
+      const target = event.target;
+      const interactive = target.closest("a, button");
+      const action = target.closest<HTMLElement>("[data-cursor]");
+
+      if (cursor) {
+        cursor.classList.toggle("is-hovering", Boolean(interactive));
+        cursor.classList.toggle("is-active", Boolean(action));
+        const label = cursor.querySelector("span");
+        if (label && action) label.textContent = action.dataset.cursor || "VIEW";
+        else if (label) label.textContent = "";
+      }
+    };
+
+    const pointerOut = (event: PointerEvent) => {
+      if (!finePointer || !(event.target instanceof Element)) return;
+      const target = event.target;
+      const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+
+      const action = target.closest<HTMLElement>("[data-cursor]");
+      if (action && (!related || !action.contains(related))) {
+        cursor?.classList.remove("is-active");
+        const label = cursor?.querySelector("span");
+        if (label) label.textContent = "";
+      }
+
+      const interactive = target.closest("a, button");
+      if (interactive && (!related || !interactive.contains(related))) {
+        cursor?.classList.remove("is-hovering");
+      }
+
+      const spotlight = target.closest<HTMLElement>("[data-spotlight]");
+      if (spotlight && (!related || !spotlight.contains(related))) {
+        spotlight.style.setProperty("--spot-opacity", "0");
+        if (activeSpotlight === spotlight) activeSpotlight = null;
+      }
+
+      const tilt = target.closest<HTMLElement>("[data-tilt]");
+      if (tilt && (!related || !tilt.contains(related))) {
+        tilt.style.setProperty("--tilt-x", "0deg");
+        tilt.style.setProperty("--tilt-y", "0deg");
+        if (activeTilt === tilt) activeTilt = null;
+      }
+
+      const magnetic = target.closest<HTMLElement>("[data-magnetic]");
+      if (magnetic && (!related || !magnetic.contains(related))) {
+        magnetic.style.setProperty("--mag-x", "0px");
+        magnetic.style.setProperty("--mag-y", "0px");
+        if (activeMagnetic === magnetic) activeMagnetic = null;
+      }
+    };
+
+    const pointerLeave = () => {
+      cursor?.classList.remove("is-visible", "is-hovering", "is-active");
+      activeSpotlight?.style.setProperty("--spot-opacity", "0");
+      activeTilt?.style.setProperty("--tilt-x", "0deg");
+      activeTilt?.style.setProperty("--tilt-y", "0deg");
+      activeMagnetic?.style.setProperty("--mag-x", "0px");
+      activeMagnetic?.style.setProperty("--mag-y", "0px");
+      activeSpotlight = null;
+      activeTilt = null;
+      activeMagnetic = null;
+    };
+
+    root.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    if (finePointer) {
+      root.addEventListener("pointermove", pointerMove, { passive: true });
+      root.addEventListener("pointerover", pointerOver);
+      root.addEventListener("pointerout", pointerOut);
+      root.addEventListener("pointerleave", pointerLeave);
     }
 
     const context = gsap.context(() => {
-      if (reducedMotion.matches) {
-        gsap.set(".page-intro", { display: "none" });
-        return;
-      }
+      if (reducedMotion.matches) return;
 
-      const intro = gsap.timeline({
-        defaults: { ease: "power4.inOut" },
-        onComplete: () => gsap.set(".page-intro", { display: "none" }),
-      });
-      intro
-        .set(".page-intro", { display: "grid", yPercent: 0 })
-        .fromTo(".intro-mark", { autoAlpha: 0, y: 18, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.65 })
-        .to(".intro-mark", { autoAlpha: 0, y: -12, duration: 0.35, delay: 0.16 })
-        .to(".page-intro", { yPercent: -100, duration: 0.95, ease: "power4.inOut" }, "-=0.06");
+      const chars = root.querySelectorAll<HTMLElement>(".hero-title .split-char");
+      gsap.set(chars, { yPercent: 112, rotateX: -24, opacity: 0, transformOrigin: "50% 100%" });
 
-      gsap.set(".hero-title .split-char", {
-        yPercent: 125,
-        rotateX: -48,
-        opacity: 0,
-        filter: "blur(7px)",
-        transformOrigin: "50% 100%",
-      });
-
-      const hero = gsap.timeline({ delay: 0.62, defaults: { ease: "power4.out" } });
+      const hero = gsap.timeline({ defaults: { ease: "power4.out" } });
       hero
-        .fromTo(".hero-kicker", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0)
-        .to(".hero-title .split-char", {
+        .fromTo(".hero-kicker", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.48 }, 0)
+        .to(chars, {
           yPercent: 0,
           rotateX: 0,
           opacity: 1,
-          filter: "blur(0px)",
-          duration: 0.82,
-          stagger: 0.026,
-        }, 0.12)
+          duration: 0.68,
+          stagger: 0.018,
+        }, 0.06)
         .fromTo(".hero-description, .hero-actions, .hero-bottom", {
           autoAlpha: 0,
-          y: 22,
+          y: 16,
         }, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.74,
-          stagger: 0.12,
-        }, 0.72)
+          duration: 0.54,
+          stagger: 0.08,
+        }, 0.34)
         .fromTo(".hero-visual", {
           autoAlpha: 0,
-          y: 36,
-          scale: 0.95,
-          rotateY: -4,
+          y: 24,
+          scale: 0.975,
         }, {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          rotateY: 0,
-          duration: 1.15,
+          duration: 0.8,
           ease: "power3.out",
-        }, 0.2)
-        .fromTo(".hero-scroll-cue", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.15);
-
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        gsap.fromTo(element, {
-          autoAlpha: 0,
-          y: 28,
-        }, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.82,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 88%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      });
+        }, 0.12)
+        .fromTo(".hero-scroll-cue", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, 0.62);
 
       gsap.to(".hero-photo-image", {
-        yPercent: 12,
+        yPercent: 7,
         ease: "none",
         scrollTrigger: {
           trigger: ".hero",
           start: "top top",
           end: "bottom top",
-          scrub: 0.7,
+          scrub: 0.55,
         },
       });
 
       gsap.to(".appointment-image", {
-        yPercent: -8,
+        yPercent: -5,
         ease: "none",
         scrollTrigger: {
           trigger: ".appointment-section",
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: 0.65,
         },
       });
 
-      gsap.utils.toArray<HTMLElement>(".work-card img").forEach((image) => {
-        gsap.to(image, {
-          yPercent: -7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: image.closest(".work-card") || image,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        });
-      });
-
       const media = gsap.matchMedia();
-
       media.add("(min-width: 900px)", () => {
-        const panels = gsap.utils.toArray<HTMLElement>("[data-story-panel]");
-        const steps = gsap.utils.toArray<HTMLElement>("[data-story-step]");
-        const current = document.querySelector<HTMLElement>(".story-current");
-        const progressFill = document.querySelector<HTMLElement>(".story-progress-fill");
-
+        const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-story-panel]"));
+        const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-story-step]"));
+        const current = root.querySelector<HTMLElement>(".story-current");
+        const fill = root.querySelector<HTMLElement>(".story-progress-fill");
         if (panels.length !== 3) return;
 
-        document.documentElement.classList.add("story-scenes-ready");
-        gsap.set(panels.slice(1), { autoAlpha: 0, yPercent: 8, scale: 0.985 });
+        root.classList.add("story-scenes-ready");
+        panels.forEach((panel, index) => panel.setAttribute("aria-hidden", index === 0 ? "false" : "true"));
+        gsap.set(panels.slice(1), { autoAlpha: 0, yPercent: 5, scale: 0.99 });
 
         const story = gsap.timeline({
           scrollTrigger: {
             trigger: ".story-section",
             start: "top top",
-            end: "+=210%",
+            end: "+=165%",
             pin: ".story-pin",
-            scrub: 0.85,
+            scrub: 0.72,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const active = Math.min(2, Math.floor(self.progress * 3));
               steps.forEach((step, index) => {
-                step.classList.toggle("is-active", index === active);
-                step.setAttribute("aria-current", index === active ? "step" : "false");
+                const isActive = index === active;
+                step.classList.toggle("is-active", isActive);
+                step.setAttribute("aria-current", isActive ? "step" : "false");
               });
+              panels.forEach((panel, index) => panel.setAttribute("aria-hidden", index === active ? "false" : "true"));
               if (current) current.textContent = "0" + (active + 1);
+              if (fill) fill.style.transform = "scaleY(" + self.progress + ")";
             },
           },
         });
 
         story
-          .to(panels[0], { autoAlpha: 0, yPercent: -8, scale: 0.985, duration: 1, ease: "none" }, 0.92)
-          .to(panels[1], { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1, ease: "none" }, 0.92)
-          .to(panels[1], { autoAlpha: 0, yPercent: -8, scale: 0.985, duration: 1, ease: "none" }, 1.92)
-          .to(panels[2], { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1, ease: "none" }, 1.92);
+          .to(panels[0], { autoAlpha: 0, yPercent: -5, scale: 0.99, duration: 1, ease: "none" }, 0.85)
+          .to(panels[1], { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1, ease: "none" }, 0.85)
+          .to(panels[1], { autoAlpha: 0, yPercent: -5, scale: 0.99, duration: 1, ease: "none" }, 1.7)
+          .to(panels[2], { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1, ease: "none" }, 1.7);
 
-        if (progressFill) story.to(progressFill, { scaleY: 1, duration: 2.8, ease: "none" }, 0);
-
-        const stepCleanups: Array<() => void> = [];
+        const cleanups: Array<() => void> = [];
         steps.forEach((step, index) => {
-          const jumpToStep = () => {
+          const jump = () => {
             const trigger = story.scrollTrigger;
             if (!trigger) return;
-            const chapterStops = [0.03, 0.39, 0.74];
-            const target = trigger.start + (trigger.end - trigger.start) * chapterStops[index];
-            lenis.scrollTo(target, { duration: 0.9 });
+            const offsets = [0.02, 0.39, 0.76];
+            window.scrollTo({
+              top: trigger.start + (trigger.end - trigger.start) * offsets[index],
+              behavior: "smooth",
+            });
           };
-          step.addEventListener("click", jumpToStep);
-          stepCleanups.push(() => step.removeEventListener("click", jumpToStep));
+          step.addEventListener("click", jump);
+          cleanups.push(() => step.removeEventListener("click", jump));
         });
 
         return () => {
-          stepCleanups.forEach((cleanup) => cleanup());
-          document.documentElement.classList.remove("story-scenes-ready");
+          cleanups.forEach((cleanup) => cleanup());
+          panels.forEach((panel) => panel.setAttribute("aria-hidden", "false"));
+          root.classList.remove("story-scenes-ready");
           story.scrollTrigger?.kill();
           story.kill();
         };
       });
 
-      media.add("(max-width: 899px)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-story-panel]").forEach((panel) => {
-          gsap.fromTo(panel, { autoAlpha: 0, y: 30 }, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.72,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: panel,
-              start: "top 88%",
-              toggleActions: "play none none reverse",
-            },
-          });
-        });
+      requestAnimationFrame(() => {
+        if (!disposed) ScrollTrigger.refresh();
       });
-
-      const progressFill = document.querySelector<HTMLElement>(".scroll-progress-fill");
-      const progressValue = document.querySelector<HTMLElement>(".scroll-progress-value");
-      ScrollTrigger.create({
-        trigger: document.documentElement,
-        start: 0,
-        end: "max",
-        onUpdate: (self) => {
-          if (progressFill) progressFill.style.transform = "scaleX(" + self.progress + ")";
-          if (progressValue) progressValue.textContent = Math.round(self.progress * 100).toString().padStart(2, "0");
-        },
+      document.fonts?.ready.then(() => {
+        if (!disposed) ScrollTrigger.refresh();
       });
-
-      ScrollTrigger.create({
-        trigger: ".site-header",
-        start: "top top",
-        end: "max",
-        toggleClass: { targets: ".site-header", className: "is-scrolled" },
-      });
-
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-      document.fonts?.ready.then(() => ScrollTrigger.refresh());
     }, root);
 
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-
     return () => {
-      window.removeEventListener("load", refresh);
-      magneticCleanups.forEach((cleanup) => cleanup());
-      tiltCleanups.forEach((cleanup) => cleanup());
-      root.removeEventListener("pointermove", onPointerMove);
-      root.removeEventListener("pointerout", onPointerOut);
-      root.removeEventListener("pointerover", onCursorEnter);
-      root.removeEventListener("pointerout", onCursorLeave);
-      document.body.classList.remove("has-custom-cursor");
+      disposed = true;
+      revealObserver?.disconnect();
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      root.removeEventListener("scroll", updateScrollUI);
+      window.removeEventListener("scroll", updateScrollUI);
+      if (finePointer) {
+        root.removeEventListener("pointermove", pointerMove);
+        root.removeEventListener("pointerover", pointerOver);
+        root.removeEventListener("pointerout", pointerOut);
+        root.removeEventListener("pointerleave", pointerLeave);
+      }
       context.revert();
-      lenis.destroy();
-      gsap.ticker.remove(raf);
-      gsap.ticker.lagSmoothing(500, 33);
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      ScrollTrigger.getAll().forEach((trigger) => {
+        if (root.contains(trigger.trigger as Node)) trigger.kill();
+      });
+      cursor?.classList.remove("is-visible", "is-hovering", "is-active");
     };
   }, []);
 
   return (
     <>
-      <div className="page-intro" aria-hidden="true">
-        <div className="intro-mark">
-          <span>ARO</span>
-          <i />
-          <small>THE BARBER / NORTH HOLLYWOOD</small>
-        </div>
-      </div>
-
       <div className="scroll-progress" aria-hidden="true">
         <span className="scroll-progress-fill" />
       </div>
-
       <div className="scroll-progress-label" aria-hidden="true">
         <span>SCROLL</span>
         <strong className="scroll-progress-value">00</strong>
       </div>
-
       <div className="cursor-lens" aria-hidden="true"><span /></div>
     </>
   );
