@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import type { PointerEvent } from "react";
+import SplitText from "./components/SplitText";
+import SpotlightCard from "./components/SpotlightCard";
+import TiltedCard from "./components/TiltedCard";
 
 const PHONE_DISPLAY = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
@@ -63,19 +65,6 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const handleHeroPointer = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty("--tilt-x", (-y * 5) + "deg");
-    event.currentTarget.style.setProperty("--tilt-y", (x * 7) + "deg");
-  };
-  const resetHeroPointer = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--tilt-x", "0deg");
-    event.currentTarget.style.setProperty("--tilt-y", "0deg");
-  };
-
   return (
     <div className="site-shell">
       <div className="announcement">
@@ -115,7 +104,10 @@ function App() {
         <section className="hero" id="top">
           <div className="hero-copy">
             <div className="eyebrow hero-eyebrow" data-reveal><span className="eyebrow-line" />25 YEARS BEHIND THE CHAIR</div>
-            <h1 data-reveal>THE ART<br />OF THE <em>FADE.</em></h1>
+            <h1 data-reveal aria-label="THE ART OF THE FADE.">
+              <span className="split-line"><SplitText text="THE ART" /></span>
+              <span className="split-line">OF THE <em className="shiny-word"><SplitText text="FADE." delay={220} /></em></span>
+            </h1>
             <p className="hero-intro" data-reveal>
               Not just a haircut. A sharper version of you.
               Precision cuts, clean blends and the kind of detail
@@ -132,14 +124,14 @@ function App() {
           </div>
 
           <div className="hero-visual-wrap" data-reveal>
-            <div className="hero-visual" onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer}>
+            <TiltedCard className="hero-visual">
               <div className="hero-image" /><div className="image-shade" />
               <div className="image-topline"><span>THE CRAFT</span><span>NO. 001 — ARO</span></div>
               <div className="image-bottomline"><span>DETAIL IS EVERYTHING.</span><span className="image-index">25<span>+</span></span></div>
               <div className="orbit orbit-one" /><div className="orbit orbit-two" />
               <div className="floating-seal"><span>25 YEARS</span><strong>✳</strong><span>OF PRECISION</span></div>
               <div className="image-caption">EDITORIAL VISUAL · ARO'S REAL CUTS ON INSTAGRAM</div>
-            </div>
+            </TiltedCard>
             <div className="visual-side-note">BUILT ON EXPERIENCE. FINISHED WITH INTENTION.</div>
           </div>
 
@@ -194,13 +186,15 @@ function App() {
           </div>
           <div className="service-list">
             {services.map((service) => (
-              <a className="service-row" href={BOOKING_URL} target="_blank" rel="noreferrer" key={service.number} data-reveal>
-                <span className="service-number">{service.number}</span>
-                <span className="service-main"><strong>{service.name}</strong><small>{service.description}</small></span>
-                <span className="service-duration">{service.duration}</span>
-                <span className="service-price">{service.price}</span>
-                <span className="service-arrow"><ArrowIcon diagonal /></span>
-              </a>
+              <SpotlightCard className="service-spotlight" key={service.number}>
+                <a className="service-row" href={BOOKING_URL} target="_blank" rel="noreferrer" data-reveal>
+                  <span className="service-number">{service.number}</span>
+                  <span className="service-main"><strong>{service.name}</strong><small>{service.description}</small></span>
+                  <span className="service-duration">{service.duration}</span>
+                  <span className="service-price">{service.price}</span>
+                  <span className="service-arrow"><ArrowIcon diagonal /></span>
+                </a>
+              </SpotlightCard>
             ))}
           </div>
           <div className="service-note" data-reveal>
