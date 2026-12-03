@@ -1911,11 +1911,6 @@ body::before, .photo-grain { display: none !important; }
     radial-gradient(ellipse at 12% 57%, rgba(112,99,68,.13), transparent 33%),
     linear-gradient(135deg, #171914 0%, #202219 52%, #181813 100%);
 }
-.instagram-section > :not(.instagram-flux-wrap) {
-  position: relative;
-  z-index: 1;
-}
-
 
 .instagram-profile-panel {
   background:
@@ -1927,15 +1922,6 @@ body::before, .photo-grain { display: none !important; }
 }
 .instagram-profile-prices {
   border-top: 1px solid rgba(233,229,220,.14);
-}
-@media (max-width: 899px) {
-  .instagram-flux-wrap {
-    height: clamp(500px, 118vw, 760px);
-    opacity: .62;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .instagram-flux-wrap { opacity: .28; }
 }
 
 
