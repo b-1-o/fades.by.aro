@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import ScrollOrchestrator from "./components/ScrollOrchestrator";
 import CardSwap, { type CardSwapItem } from "./components/CardSwap";
 import SpotlightCard from "./components/SpotlightCard";
+import FluxLines from "./components/FluxLines";
 
 const PHONE = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
@@ -125,17 +126,9 @@ function App() {
   const [selected, setSelected] = useState<"haircut" | "beard">("haircut");
   const [storyIndex, setStoryIndex] = useState(0);
   const activeStory = storyCards[storyIndex] ?? storyCards[0];
-  const galleryRef = useRef<HTMLDivElement | null>(null);
 
   const closeMenu = () => setMenuOpen(false);
   const selectedService = services.find((service) => service.id === selected) ?? services[0];
-
-  const moveGallery = (direction: -1 | 1) => {
-    galleryRef.current?.scrollBy({
-      left: direction * Math.max(300, galleryRef.current.clientWidth * 0.72),
-      behavior: "smooth",
-    });
-  };
 
   return (
     <div className="site-shell">
@@ -167,7 +160,7 @@ function App() {
         <nav className={"navigation" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
           <a href="#approach" onClick={closeMenu}>THE APPROACH</a>
           <a href="#services" onClick={closeMenu}>SERVICES</a>
-          <a href="#work" onClick={closeMenu}>THE WORK</a>
+          <a href="#instagram" onClick={closeMenu}>INSTAGRAM</a>
           <a href="#visit" onClick={closeMenu}>FIND ARO</a>
           <a className="nav-appointment" href={BOOKING} target="_blank" rel="noreferrer" onClick={closeMenu}>
             BOOK AN APPOINTMENT <Arrow diagonal />
@@ -394,61 +387,36 @@ function App() {
           </div>
         </section>
 
-        <section className="work-section section-dark" id="work">
-          <div className="section-meta" data-reveal>
-            <span>03 — THE WORK</span>
-            <span>AN EDITORIAL STUDY</span>
-          </div>
-
-          <div className="work-heading" data-reveal>
-            <div>
-              <span className="overline">FORM / TEXTURE / FINISH</span>
-              <h2>Look <em>closer.</em></h2>
-            </div>
-            <div className="work-controls">
-              <span>DRAG OR USE THE ARROWS</span>
-              <button type="button" onClick={() => moveGallery(-1)} aria-label="Scroll gallery left">←</button>
-              <button type="button" onClick={() => moveGallery(1)} aria-label="Scroll gallery right">→</button>
-            </div>
-          </div>
-
-          <div className="work-track" ref={galleryRef}>
-            <a className="work-card work-card-wide" href={INSTAGRAM} target="_blank" rel="noreferrer">
-              <img src={photos.razor} alt="Editorial photograph of barbering tools and a clean workspace" loading="lazy" decoding="async" />
-              <span className="work-card-number">01 / TECHNIQUE</span>
-              <span className="work-card-caption">The quiet confidence<br />of a clean finish.</span>
-              <span className="work-card-arrow"><Arrow diagonal /></span>
-            </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
-              <img src={photos.detail} alt="Editorial close-up of clipper work and hair texture" loading="lazy" decoding="async" />
-              <span className="work-card-number">02 / PRECISION</span>
-              <span className="work-card-caption">Every line<br />has a reason.</span>
-              <span className="work-card-arrow"><Arrow diagonal /></span>
-            </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
-              <img src={photos.scissors} alt="Editorial close-up of a barber's scissors and comb" loading="lazy" decoding="async" />
-              <span className="work-card-number">03 / CRAFT</span>
-              <span className="work-card-caption">Patience in<br />every detail.</span>
-              <span className="work-card-arrow"><Arrow diagonal /></span>
-            </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
-              <img src={photos.interior} alt="Editorial photograph of a barbershop interior" loading="lazy" decoding="async" />
-              <span className="work-card-number">04 / ATMOSPHERE</span>
-              <span className="work-card-caption">A place to<br />take your time.</span>
-              <span className="work-card-arrow"><Arrow diagonal /></span>
-            </a>
-          </div>
-
-          <div className="work-disclaimer" data-reveal>
-            <span className="work-disclaimer-line" />
-            <p>EDITORIAL PHOTOGRAPHY. ARO'S ACTUAL CLIENT WORK IS AVAILABLE ON HIS INSTAGRAM.</p>
-            <a href={INSTAGRAM} target="_blank" rel="noreferrer">VIEW @FADES.BY.ARO <Arrow diagonal /></a>
-          </div>
-        </section>
-
         <section className="instagram-section" id="instagram">
+          <div className="instagram-flux-wrap" aria-hidden="true">
+            <FluxLines
+              className="instagram-flux-canvas"
+              colors={["#cbb27d", "#847451", "#e2d2ad", "#514630"]}
+              speed={0.22}
+              scale={1.85}
+              turbulence={0.82}
+              fluidity={0.13}
+              rimWidth={0.18}
+              sharpness={2.65}
+              shimmer={1.2}
+              glow={1.35}
+              lineWidth={0.75}
+              flowDirection="down"
+              mouseInteraction
+              mouseStrength={0.82}
+              mouseRadius={0.32}
+              mouseDampening={0.2}
+              clickSwirl
+              intro
+              transparent
+              opacity={0.46}
+              dpr={1}
+              mixBlendMode="screen"
+            />
+          </div>
+
           <div className="section-meta" data-reveal>
-            <span>04 — THE SOCIAL JOURNAL</span>
+            <span>03 — THE SOCIAL JOURNAL</span>
             <span>REAL WORK / @FADES.BY.ARO</span>
           </div>
 
@@ -486,19 +454,13 @@ function App() {
                 <div className="instagram-profile-core">
                   <div className="instagram-avatar-large">A<span>.</span></div>
                   <div className="instagram-profile-copy">
-                    <span>BARBER / NORTH HOLLYWOOD, CA</span>
+                    <span>RECENT CUTS / CLIENT WORK</span>
                     <h3>@fades.by.aro</h3>
                     <p>
-                      Twenty-five years of experience, one chair and a personal approach to
-                      every cut. Follow the profile for Aro's real work from behind the chair.
+                      Browse recent client cuts, close-up details and finished looks from behind
+                      the chair. Save a reference and bring it into your consultation.
                     </p>
                   </div>
-                </div>
-
-                <div className="instagram-profile-stats">
-                  <div><strong>25</strong><span>YEARS OF EXPERIENCE</span></div>
-                  <div><strong>01</strong><span>BARBER / ONE CHAIR</span></div>
-                  <div><strong>NOHO</strong><span>NORTH HOLLYWOOD</span></div>
                 </div>
 
                 <div className="instagram-profile-prices">
@@ -646,7 +608,7 @@ function App() {
 
         <section className="visit section-cream" id="visit">
           <div className="section-meta" data-reveal>
-            <span>05 — FIND ARO</span>
+            <span>04 — FIND ARO</span>
             <span>12911 SHERMAN WAY</span>
           </div>
 
