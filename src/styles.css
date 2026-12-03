@@ -1005,3 +1005,11 @@ body::before, .photo-grain { display: none !important; }
   .work-controls button:hover,
   .service-option:hover { transform: none !important; }
 }
+
+/* Keep the floating booking tray mobile-only */
+.mobile-booking { display: none; }
+@media (max-width: 899px) {
+  .mobile-booking { display: grid; }
+  .service-option-price { grid-column: 3; grid-row: 1; }
+  .service-option-state { grid-column: 3; grid-row: 2; align-self: start; }
+}
