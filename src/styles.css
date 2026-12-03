@@ -653,3 +653,355 @@ body::before, .photo-grain { display: none !important; }
   .hero-title-line, .ticker-track, .scroll-cue-line::after { animation: none !important; }
   .reveal-pending { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+
+/* --- Aro visual identity: rounded forms, olive depth, oak warmth --- */
+:root {
+  --olive-deep: #24271f;
+  --olive-panel: #2c3025;
+  --olive-soft: #454a36;
+  --oak-warm: #6b5239;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+}
+
+/* A more coherent dark / olive / oak rhythm */
+.story-section {
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(133,132,88,.13), transparent 34%),
+    linear-gradient(135deg, #292b23 0%, #20221b 58%, #29241d 100%);
+}
+.story-header { border-bottom-color: rgba(233,229,220,.18); }
+.story-header h2 { color: var(--paper); }
+.story-header h2 span,
+.story-panel-copy h3 em { color: #b7a77b; }
+.section-index,
+.story-panel-kicker { color: #b3a477; }
+.story-scroll-note,
+.story-panel-foot,
+.story-footer { color: #aaa394; }
+.story-footer { border-top-color: rgba(233,229,220,.18); }
+.story-panel-copy h3 { color: #f0ebdf; }
+.story-panel-copy p { color: #c2bcaf; }
+.story-progress-track { background: rgba(233,229,220,.22); }
+.story-progress-fill { background: #b7a77b; }
+.story-step {
+  color: #d2cabc;
+  background: #282a22;
+  border-color: rgba(233,229,220,.26);
+  border-radius: var(--radius-pill);
+}
+.story-step.is-active {
+  color: #1c1d17;
+  background: #b7a77b;
+  border-color: #b7a77b;
+}
+.story-progress-caption { color: #b8b09f; }
+.story-progress-caption strong { color: #f0ebdf; }
+
+/* The hero gets an arch silhouette instead of a hard rectangle */
+.hero-photo-card {
+  border: 1px solid rgba(196,173,126,.38);
+  border-radius: 50% 50% 22px 22px / 38% 38% 22px 22px;
+  box-shadow: 0 30px 76px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.hero-photo-card::after {
+  border-radius: inherit;
+  inset: 12px;
+}
+.hero-stamp {
+  border-color: rgba(196,173,126,.72);
+}
+
+/* Every primary action shares one pill-button language */
+.button,
+.nav-appointment,
+.quiet-link,
+.ink-link {
+  border-radius: var(--radius-pill);
+}
+.button {
+  min-height: 54px;
+  padding-inline: 25px;
+  gap: 14px;
+  font-size: 9px;
+  letter-spacing: .13em;
+  box-shadow: 0 8px 22px rgba(0,0,0,.14);
+  transition:
+    transform .22s ease,
+    background-color .22s ease,
+    color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(0,0,0,.22);
+}
+.button-gold {
+  color: #1a1913;
+  background: linear-gradient(115deg, #d0bd91, #bda477);
+  border-color: rgba(239,225,194,.45);
+}
+.button-gold:hover {
+  color: #17160f;
+  background: linear-gradient(115deg, #dfcea6, #cbb487);
+}
+.button-ivory {
+  color: #24231c;
+  background: #eee8dc;
+  border-color: rgba(255,255,255,.32);
+}
+.button-ivory:hover {
+  color: #17160f;
+  background: #fffaf0;
+}
+.nav-appointment {
+  min-height: 46px;
+  padding-inline: 19px;
+  border-color: rgba(196,173,126,.58);
+  background: rgba(196,173,126,.045);
+}
+.nav-appointment:hover {
+  color: #17160f;
+  background: var(--gold-light);
+}
+.quiet-link {
+  min-height: 48px;
+  padding-inline: 18px;
+  border: 1px solid rgba(233,229,220,.18);
+  background: rgba(255,255,255,.025);
+}
+.quiet-link:hover {
+  color: var(--paper);
+  border-color: rgba(196,173,126,.55);
+  background: rgba(196,173,126,.08);
+}
+.ink-link {
+  min-height: 46px;
+  padding-inline: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid rgba(196,173,126,.55);
+  color: #e5dcc9;
+  background: rgba(196,173,126,.055);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.ink-link:hover {
+  color: #17160f;
+  background: #c4ad7e;
+}
+
+/* Rounded photo and content surfaces */
+.photo-frame,
+.story-photo,
+.service-photo,
+.work-card,
+.visit-photo {
+  border-radius: var(--radius-card);
+}
+.photo-frame img,
+.work-card img {
+  border-radius: inherit;
+}
+.story-photo {
+  border-color: rgba(196,173,126,.28);
+  box-shadow: 0 22px 54px rgba(0,0,0,.25);
+}
+.service-photo {
+  border: 1px solid rgba(196,173,126,.28);
+  box-shadow: 0 22px 54px rgba(0,0,0,.26);
+}
+.work-card {
+  border-color: rgba(196,173,126,.26);
+  box-shadow: 0 20px 48px rgba(0,0,0,.28);
+}
+.work-card::after { border-radius: inherit; }
+.work-controls button {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(196,173,126,.4);
+  background: rgba(255,255,255,.035);
+  color: var(--paper);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.work-controls button:hover {
+  color: var(--ink);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* Services become deliberate cards instead of flat rows */
+.service-option {
+  min-height: 116px;
+  margin-top: 12px;
+  padding: 20px 18px;
+  grid-template-columns: 30px minmax(0,1fr) 64px 66px;
+  gap: 13px;
+  border: 1px solid rgba(233,229,220,.13);
+  border-radius: 20px;
+  background: linear-gradient(130deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  transition:
+    background-color .22s ease,
+    border-color .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+.service-option:hover,
+.service-option.is-selected {
+  padding-left: 18px;
+  border-color: rgba(196,173,126,.5);
+  background: linear-gradient(125deg, rgba(91,96,67,.28), rgba(255,255,255,.025));
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+  transform: translateY(-1px);
+}
+.service-option::before { display: none; }
+.service-option-main strong { color: #f1ece2; }
+.service-option-main small {
+  max-width: 360px;
+  color: #b1aa9e;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.service-option-price { font-size: 30px; }
+.service-option-state {
+  font-size: 7px;
+  letter-spacing: .08em;
+}
+.service-summary {
+  padding: 26px;
+  border-radius: 22px;
+  border-color: rgba(196,173,126,.4);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(131,132,88,.2), transparent 52%),
+    linear-gradient(145deg, rgba(97,72,50,.34), rgba(255,255,255,.025));
+  box-shadow: 0 20px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.service-summary-row strong { font-size: 26px; }
+.service-summary p { color: #b5ad9e; }
+
+/* The end section joins the same dark olive / oak palette */
+.visit.section-cream {
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 7% 90%, rgba(97,72,50,.28), transparent 34%),
+    linear-gradient(135deg, #292b23, #20221b 62%, #29241d);
+}
+.visit .section-meta { border-color: rgba(233,229,220,.17); }
+.visit .section-meta span:first-child { color: #c2ae7d; }
+.visit-heading h2 { color: var(--paper); }
+.visit-heading h2 em { color: #b5a277; }
+.visit-heading address { color: #c1b9aa; }
+.visit .ink-link { color: #e8e1d4; }
+.visit .ink-link:hover { color: #17160f; }
+.visit-photo {
+  border: 1px solid rgba(196,173,126,.3);
+  box-shadow: 0 22px 54px rgba(0,0,0,.28);
+}
+.visit-contact { border-top-color: rgba(233,229,220,.19); }
+.visit-contact > span { color: #aaa394; }
+.visit-contact a { color: var(--paper); }
+.visit-contact a:hover { color: var(--gold-light); }
+
+/* Framed appointment panel and a floating mobile action tray */
+.appointment-section {
+  margin: 0 var(--site-gutter);
+  border: 1px solid rgba(196,173,126,.24);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 24px 64px rgba(0,0,0,.24);
+}
+.appointment-image { border-radius: inherit; }
+.appointment-overlay { border-radius: inherit; }
+.mobile-booking {
+  left: 14px;
+  right: 14px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: auto;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: minmax(84px,.72fr) minmax(0,1.28fr);
+  gap: 8px;
+  border: 1px solid rgba(196,173,126,.3);
+  border-radius: 24px;
+  background: rgba(24,25,20,.97);
+  box-shadow: 0 16px 45px rgba(0,0,0,.38);
+}
+.mobile-booking a {
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  font-size: 8px;
+  letter-spacing: .09em;
+}
+.mobile-call {
+  border: 1px solid rgba(233,229,220,.2);
+  color: var(--paper);
+  background: rgba(255,255,255,.025);
+}
+.mobile-book {
+  color: #1a1913;
+  background: var(--gold-light);
+}
+
+/* Slightly larger touch targets; reduced-motion remains respected */
+.menu-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(233,229,220,.24);
+  background: rgba(255,255,255,.025);
+}
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+@media (max-width: 1100px) {
+  .service-option { grid-template-columns: 28px minmax(0,1fr) 58px 58px; gap: 9px; }
+}
+@media (max-width: 899px) {
+  .hero-photo-card { border-radius: 50% 50% 18px 18px / 30% 30% 18px 18px; }
+  .hero-photo-card::after { inset: 9px; }
+  .story-section { padding-bottom: 6px; }
+  .story-panel { gap: 18px; }
+  .story-panel-copy h3 { color: #f0ebdf; }
+  .service-option {
+    min-height: 112px;
+    padding: 17px 14px;
+    grid-template-columns: 23px minmax(0,1fr) 48px;
+    gap: 9px;
+  }
+  .service-option:hover,
+  .service-option.is-selected { padding-left: 14px; }
+  .service-option-price { font-size: 25px; }
+  .service-option-state { grid-column: 3; }
+  .service-summary { padding: 21px 17px; }
+  .appointment-section {
+    margin: 0 14px;
+    min-height: 540px;
+    border-radius: 22px;
+  }
+  .appointment-content { max-width: 90%; }
+  .appointment-content h2 { font-size: clamp(61px, 13vw, 96px); }
+  .appointment-seal { right: 5%; bottom: 7%; }
+  .visit-grid { gap: 32px; }
+  .visit-photo { height: 290px; }
+  .mobile-booking { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card { transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
+  .work-card:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .nav-appointment,
+  .quiet-link,
+  .work-controls button,
+  .service-option { transition: none !important; }
+  .button:hover,
+  .work-card:hover,
+  .work-controls button:hover,
+  .service-option:hover { transform: none !important; }
+}

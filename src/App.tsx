@@ -180,7 +180,6 @@ function App() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <span className="photo-grain" aria-hidden="true" />
               <div className="hero-photo-shade" />
               <div className="hero-photo-top">
                 <span>THE BARBER'S POINT OF VIEW</span>
@@ -230,7 +229,7 @@ function App() {
                 <h2>THE CRAFT IS IN THE DETAILS<span>.</span></h2>
               </div>
               <div className="story-scroll-note">
-                <span>SCROLL TO MOVE THROUGH THE PROCESS</span>
+                <span>THREE STEPS. ONE PERSONAL CUT.</span>
                 <span className="story-scroll-arrow">↓</span>
               </div>
             </div>
