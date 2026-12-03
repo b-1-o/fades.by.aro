@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import SplitText from "./components/SplitText";
 import SpotlightCard from "./components/SpotlightCard";
-import TiltedCard from "./components/TiltedCard";
+import BarberToolsScene from "./components/BarberToolsScene";
+import ScissorDivider from "./components/ScissorDivider";
 
 const PHONE_DISPLAY = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
@@ -124,15 +125,7 @@ function App() {
           </div>
 
           <div className="hero-visual-wrap" data-reveal>
-            <TiltedCard className="hero-visual">
-              <div className="hero-image" /><div className="image-shade" />
-              <div className="image-topline"><span>THE CRAFT</span><span>NO. 001 — ARO</span></div>
-              <div className="image-bottomline"><span>DETAIL IS EVERYTHING.</span><span className="image-index">25<span>+</span></span></div>
-              <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-              <div className="floating-seal"><span>25 YEARS</span><strong>✳</strong><span>OF PRECISION</span></div>
-              <div className="image-caption">EDITORIAL VISUAL · ARO'S REAL CUTS ON INSTAGRAM</div>
-            </TiltedCard>
-            <div className="visual-side-note">BUILT ON EXPERIENCE. FINISHED WITH INTENTION.</div>
+            <BarberToolsScene />
           </div>
 
           <div className="hero-background-number" aria-hidden="true">A</div>
@@ -149,6 +142,8 @@ function App() {
             ))}
           </div>
         </section>
+
+        <ScissorDivider />
 
         <section className="craft-section section-pad" id="craft">
           <div className="section-kicker" data-reveal><span>01 — THE APPROACH</span><span>EXPERIENCE MEETS DETAIL</span></div>
@@ -178,6 +173,8 @@ function App() {
           </div>
         </section>
 
+        <ScissorDivider />
+
         <section className="services-section section-pad" id="services">
           <div className="section-kicker" data-reveal><span>02 — THE MENU</span><span>STRAIGHTFORWARD. NO SURPRISES.</span></div>
           <div className="services-heading" data-reveal>
@@ -203,6 +200,8 @@ function App() {
             <a href={BOOKING_URL} target="_blank" rel="noreferrer">VIEW BOOKING <ArrowIcon diagonal /></a>
           </div>
         </section>
+
+        <ScissorDivider />
 
         <section className="work-section section-pad" id="work">
           <div className="section-kicker" data-reveal><span>03 — THE WORK</span><span>STRAIGHT FROM THE CHAIR</span></div>
@@ -231,6 +230,8 @@ function App() {
           <p className="portfolio-note" data-reveal><span className="portfolio-note-dot" />REAL CLIENT WORK IS SHARED ON ARO'S INSTAGRAM PROFILE.</p>
         </section>
 
+        <ScissorDivider />
+
         <section className="booking-band">
           <div className="booking-band-inner" data-reveal>
             <div><span className="booking-overline">YOUR NEXT CUT STARTS HERE</span><h2>TAKE A<br /><em>SEAT.</em></h2></div>
@@ -242,6 +243,8 @@ function App() {
           </div>
           <div className="booking-band-watermark" aria-hidden="true">ARO</div>
         </section>
+
+        <ScissorDivider />
 
         <section className="location-section section-pad" id="location">
           <div className="section-kicker" data-reveal><span>04 — FIND THE CHAIR</span><span>NORTH HOLLYWOOD, CA</span></div>
