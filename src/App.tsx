@@ -188,7 +188,6 @@ function App() {
           <a href="#approach" onClick={closeMenu}>THE APPROACH</a>
           <a href="#services" onClick={closeMenu}>SERVICES</a>
           <a href="#instagram" onClick={closeMenu}>INSTAGRAM</a>
-          <a href="#visit" onClick={closeMenu}>FIND ARO</a>
           <a className="nav-appointment" href={BOOKING} target="_blank" rel="noreferrer" onClick={closeMenu}>
             BOOK AN APPOINTMENT <Arrow diagonal />
           </a>
@@ -335,7 +334,29 @@ function App() {
               <span className="overline">THE ESSENTIALS</span>
               <h2>YOUR CUT.<br /><em>YOUR CALL.</em></h2>
             </div>
-            <p>Two focused services. The same attention to detail in every appointment.</p>
+<a
+              className="services-map-link"
+              href={MAPS}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Get directions to Oldcut at 12911 Sherman Way"
+            >
+              <span className="services-map-preview" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none">
+                  <path className="map-block" d="M5 7h25v17H5zM43 5h28v15H43zM89 8h25v20H89zM8 49h31v17H8zM52 47h22v19H52zM89 48h24v17H89z" />
+                  <path className="map-road" d="M-8 36 127 36M37 -8 37 80M81 -8 81 80" />
+                  <path className="map-road map-road-diagonal" d="m-5 66 130-58" />
+                  <path className="map-route" d="m-5 66 36-16 28-13 27-12 39-17" />
+                  <path className="map-pin" d="M62 9c-8 0-14 6-14 14 0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14Z" />
+                  <circle className="map-pin-center" cx="62" cy="23" r="4" />
+                </svg>
+              </span>
+              <span className="services-map-copy">
+                <strong>GET DIRECTIONS</strong>
+                <span>12911 Sherman Way</span>
+              </span>
+              <Arrow diagonal />
+            </a>
           </div>
 
           <div className="services-grid">
@@ -344,9 +365,7 @@ function App() {
                 src={photos.interior}
                 alt="Editorial photograph of a classic barbershop interior"
                 className="service-photo"
-                label="THE SPACE / THE EXPERIENCE"
               />
-              <span className="services-image-note">NO. 002 / THE DETAILS</span>
             </div>
 
             <div className="service-selector" data-reveal>
@@ -406,11 +425,7 @@ function App() {
               <span className="overline">BEHIND THE CHAIR / IN REAL TIME</span>
               <h2>The work lives<br /><em>beyond the chair.</em></h2>
             </div>
-            <p>
-              Aro's Instagram is the place to see his actual client work, recent cuts and the
-              details that make each result different. Browse the profile before you book,
-              save a reference, and come ready to talk through what works for you.
-            </p>
+            <p>Recent cuts and finished looks from behind the chair.</p>
           </div>
 
           <div className="instagram-showcase">
@@ -437,10 +452,7 @@ function App() {
                   <div className="instagram-profile-copy">
                     <span>RECENT CUTS / CLIENT WORK</span>
                     <h3>@fades.by.aro</h3>
-                    <p>
-                      Browse recent client cuts, close-up details and finished looks from behind
-                      the chair. Save a reference and bring it into your consultation.
-                    </p>
+                    <p>See Aro's latest cuts and finished work.</p>
                   </div>
                 </div>
 
@@ -463,7 +475,6 @@ function App() {
                   </a>
                 </div>
 
-                <span className="instagram-profile-note">FOLLOW THE PROFILE FOR ACTUAL CLIENT CUTS & RECENT WORK</span>
               </div>
             </SpotlightCard>
 
@@ -533,39 +544,6 @@ function App() {
             </div>
           </div>
 
-          <div className="instagram-before-booking">
-            <div className="instagram-before-heading">
-              <span className="overline">A BETTER APPOINTMENT STARTS HERE</span>
-              <h3>Come with an idea.<br /><em>Leave room for expertise.</em></h3>
-            </div>
-
-            <div className="instagram-before-steps">
-              <div>
-                <span>01 / FIND YOUR DIRECTION</span>
-                <p>Browse Aro's real client work on Instagram and save a look that feels close to what you have in mind.</p>
-              </div>
-              <div>
-                <span>02 / TALK THROUGH THE DETAILS</span>
-                <p>Bring up your hair texture, how you usually style it and how much upkeep you want between visits.</p>
-              </div>
-              <div>
-                <span>03 / RESERVE YOUR CHAIR</span>
-                <p>Choose a haircut or haircut and beard appointment, then confirm the available time directly on Booksy.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="instagram-location-bar">
-            <span>ARO THE BARBER / NORTH HOLLYWOOD</span>
-            <a href={MAPS} target="_blank" rel="noreferrer">12911 SHERMAN WAY <Arrow diagonal /></a>
-            <a href={PHONE_LINK}>CALL (747) 216-9444 <Arrow diagonal /></a>
-            <a href={BOOKING} target="_blank" rel="noreferrer">CHECK BOOKSY <Arrow diagonal /></a>
-          </div>
-
-          <p className="instagram-disclaimer">
-            THE THREE IMAGE STUDIES ARE EDITORIAL REFERENCES, NOT ARO'S CLIENT PHOTOS.
-            HIS ACTUAL CUTS AND LATEST WORK ARE SHARED ON @FADES.BY.ARO.
-          </p>
         </section>
 
         <section className="appointment-section" id="booking">
@@ -587,39 +565,6 @@ function App() {
           </div>
         </section>
 
-        <section className="visit section-cream" id="visit">
-          <div className="section-meta" data-reveal>
-            <span>04 — FIND ARO</span>
-            <span>12911 SHERMAN WAY</span>
-          </div>
-
-          <div className="visit-grid">
-            <div className="visit-heading" data-reveal>
-              <span className="overline">THE ADDRESS</span>
-              <h2>Come<br /><em>through.</em></h2>
-              <address>
-                OLDCUT<br />
-                12911 Sherman Way<br />
-                North Hollywood, CA 91605
-              </address>
-              <a className="ink-link" href={MAPS} target="_blank" rel="noreferrer">
-                DIRECTIONS TO THE SHOP <Arrow diagonal />
-              </a>
-            </div>
-
-            <div className="visit-details" data-reveal>
-              <div className="visit-photo">
-                <img src={photos.interior} alt="Editorial image of a classic barbershop interior" loading="lazy" decoding="async" />
-                <span>OLDCUT / NORTH HOLLYWOOD</span>
-              </div>
-              <div className="visit-contact">
-                <span>BOOKINGS & ENQUIRIES</span>
-                <a href={PHONE_LINK}>{PHONE} <Arrow diagonal /></a>
-                <a href={INSTAGRAM} target="_blank" rel="noreferrer">@FADES.BY.ARO <Arrow diagonal /></a>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="footer">
