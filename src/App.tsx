@@ -246,10 +246,6 @@ function App() {
             </div>
           </div>
 
-          <a className="hero-scroll-cue" href="#approach" aria-label="Scroll to explore">
-            <span className="scroll-cue-line" />
-            <span>SCROLL TO EXPLORE</span>
-          </a>
         </section>
 
         <section className="ticker" aria-label="Barbering specialties">
