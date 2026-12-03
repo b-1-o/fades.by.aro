@@ -1537,3 +1537,475 @@ body::before, .photo-grain { display: none !important; }
 @media (max-width: 899px) {
   .instagram-booking-link { margin-left: 0; }
 }
+
+
+/* React Bits / SpotlightCard base */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid var(--spotlight-card-border);
+  border-radius: 1.5rem;
+  background-color: var(--spotlight-card-surface);
+  box-shadow: var(--spotlight-card-shadow);
+}
+.spotlight-card__light,
+.spotlight-card__grain,
+.spotlight-card__border,
+.spotlight-card__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.spotlight-card__light,
+.spotlight-card__grain { z-index: -1; opacity: 0; }
+.spotlight-card__grain { background-size: 160px 160px; mix-blend-mode: overlay; }
+.spotlight-card__border,
+.spotlight-card__edge {
+  z-index: 1;
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.spotlight-card__border { background: var(--spotlight-card-border); }
+.spotlight-card__edge { opacity: 0; }
+
+/* Instagram journal — editorial profile and work studies */
+.instagram-section {
+  padding: 112px var(--site-gutter) 34px;
+  background:
+    radial-gradient(ellipse at 13% 30%, rgba(122, 112, 76, .13), transparent 34%),
+    radial-gradient(ellipse at 91% 64%, rgba(112, 100, 65, .12), transparent 36%),
+    linear-gradient(135deg, #171914 0%, #202219 52%, #181813 100%);
+  border-top: 1px solid rgba(233,229,220,.1);
+  border-bottom: 1px solid rgba(233,229,220,.1);
+}
+.instagram-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, .75fr);
+  align-items: end;
+  gap: clamp(35px, 7vw, 110px);
+  padding: 58px 2.5vw 48px;
+}
+.instagram-heading h2 {
+  margin: 23px 0 0;
+  color: #efeade;
+  font: 500 clamp(58px, 7.5vw, 110px)/.82 var(--serif);
+  letter-spacing: -.065em;
+}
+.instagram-heading h2 em {
+  color: #c4ad7e;
+  font-weight: 400;
+}
+.instagram-heading > p {
+  max-width: 490px;
+  margin: 0 0 4px;
+  color: #b9b2a4;
+  font-size: 13px;
+  line-height: 1.95;
+}
+.instagram-showcase {
+  display: grid;
+  grid-template-columns: minmax(320px, .86fr) minmax(0, 1.14fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.instagram-profile-panel {
+  min-height: 630px;
+  padding: 0;
+  border-radius: 26px;
+  background-image:
+    radial-gradient(ellipse at 12% 5%, rgba(189, 165, 116, .16), transparent 50%),
+    linear-gradient(155deg, #292a20 0%, #1d1f19 62%, #151611 100%);
+}
+.instagram-profile-panel-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 630px;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 38px);
+}
+.instagram-card-label,
+.instagram-study-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #a9a394;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.instagram-card-label span:last-child { color: #c7b58c; }
+.instagram-profile-core {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin: auto 0 28px;
+  padding-top: 56px;
+}
+.instagram-avatar-large {
+  width: 70px;
+  height: 70px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(210, 188, 143, .7);
+  border-radius: 50%;
+  color: #efe9dc;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(193, 172, 126, .34), transparent 55%),
+    #202218;
+  box-shadow: 0 0 0 7px rgba(196,173,126,.055), inset 0 1px 0 rgba(255,255,255,.12);
+  font: 500 34px var(--serif);
+}
+.instagram-avatar-large span { color: #c4ad7e; }
+.instagram-profile-copy { min-width: 0; }
+.instagram-profile-copy > span {
+  color: #c4ad7e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.instagram-profile-copy h3 {
+  margin: 10px 0 12px;
+  color: #f1ede4;
+  font: 500 clamp(29px, 3.1vw, 42px)/1 var(--serif);
+  letter-spacing: -.04em;
+}
+.instagram-profile-copy p {
+  max-width: 330px;
+  margin: 0;
+  color: #b9b2a4;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.instagram-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 5px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(233,229,220,.14);
+  border-bottom: 1px solid rgba(233,229,220,.14);
+}
+.instagram-profile-stats > div { display: flex; flex-direction: column; gap: 7px; }
+.instagram-profile-stats strong {
+  color: #f0eadd;
+  font: 500 27px/.95 var(--serif);
+}
+.instagram-profile-stats span {
+  color: #969183;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+.instagram-profile-prices {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 19px 0 3px;
+}
+.instagram-profile-prices > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #9c9688;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.instagram-profile-prices strong {
+  color: #e8dfcb;
+  font: 500 21px var(--serif);
+  letter-spacing: -.03em;
+}
+.instagram-profile-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+}
+.instagram-profile-follow {
+  min-height: 51px;
+  padding: 0 19px;
+  font-size: 8px;
+}
+.instagram-profile-follow svg,
+.instagram-profile-booking .arrow,
+.instagram-location-bar .arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.instagram-icon-dot { fill: currentColor; stroke: none; }
+.instagram-profile-booking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d0c19d;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  transition: color .2s ease;
+}
+.instagram-profile-booking:hover { color: #fff; }
+.instagram-profile-note {
+  margin-top: auto;
+  padding-top: 25px;
+  color: #7e7d70;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.7;
+}
+.instagram-study-grid {
+  display: grid;
+  min-width: 0;
+  min-height: 630px;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.instagram-study-card {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 23px;
+  background: #29291f;
+}
+.instagram-study-card-main { grid-row: span 2; }
+.instagram-study-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.72) brightness(.72);
+  transform: scale(1.015);
+  transition: transform .75s cubic-bezier(.2,.75,.2,1), filter .45s ease;
+}
+.instagram-study-card:hover .instagram-study-image {
+  transform: scale(1.055);
+  filter: saturate(.85) brightness(.78);
+}
+.instagram-study-shade {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8,9,7,.38), transparent 25%, rgba(9,10,8,.12) 48%, rgba(8,9,7,.88)),
+    linear-gradient(115deg, rgba(15,15,12,.18), transparent 65%);
+  pointer-events: none;
+}
+.instagram-study-top {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 22px;
+  left: 22px;
+  color: rgba(244,239,228,.8);
+  font-size: 6px;
+}
+.instagram-study-top span:last-child { color: #d2bd8d; }
+.instagram-study-copy {
+  position: absolute;
+  z-index: 2;
+  right: 23px;
+  bottom: 25px;
+  left: 23px;
+}
+.instagram-study-copy > span {
+  color: #d4c08e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.instagram-study-copy h3 {
+  margin: 12px 0 12px;
+  color: #f4efe5;
+  font: 500 clamp(29px, 3vw, 43px)/.94 var(--serif);
+  letter-spacing: -.045em;
+}
+.instagram-study-copy h3 em { color: #d5c08f; font-weight: 400; }
+.instagram-study-copy p {
+  max-width: 270px;
+  margin: 0;
+  color: rgba(245,241,232,.76);
+  font-size: 9px;
+  line-height: 1.7;
+}
+.instagram-study-card:not(.instagram-study-card-main) .instagram-study-copy h3 {
+  font-size: clamp(25px, 2.4vw, 34px);
+}
+.instagram-study-card:not(.instagram-study-card-main) .instagram-study-copy p {
+  font-size: 8px;
+}
+.instagram-before-booking {
+  display: grid;
+  grid-template-columns: minmax(250px, .72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 5vw, 75px);
+  margin: 68px 2.5vw 0;
+  padding: 34px 0 32px;
+  border-top: 1px solid rgba(233,229,220,.16);
+  border-bottom: 1px solid rgba(233,229,220,.16);
+}
+.instagram-before-heading .overline {
+  color: #b8ab8d;
+  font-size: 7px;
+}
+.instagram-before-heading h3 {
+  margin: 17px 0 0;
+  color: #eee9df;
+  font: 500 clamp(32px, 3.5vw, 48px)/.98 var(--serif);
+  letter-spacing: -.045em;
+}
+.instagram-before-heading h3 em { color: #c4ad7e; font-weight: 400; }
+.instagram-before-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.instagram-before-steps > div { min-width: 0; }
+.instagram-before-steps span {
+  color: #d0bd93;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+.instagram-before-steps p {
+  margin: 13px 0 0;
+  color: #aaa494;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.instagram-location-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  margin: 24px 2.5vw 0;
+}
+.instagram-location-bar > span {
+  margin-right: auto;
+  color: #8c897e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.instagram-location-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c8bb9e;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  transition: color .2s ease;
+}
+.instagram-location-bar a:hover { color: #fff; }
+.instagram-location-bar .arrow { width: 12px; height: 12px; }
+.instagram-disclaimer {
+  margin: 21px 2.5vw 0;
+  color: #77776c;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.8;
+}
+
+/* Responsive SpotlightCard composition */
+@media (max-width: 1100px) {
+  .instagram-profile-panel,
+  .instagram-profile-panel-content,
+  .instagram-study-grid { min-height: 580px; }
+  .instagram-profile-panel-content { padding: 25px; }
+  .instagram-profile-core { gap: 15px; }
+  .instagram-profile-stats span { font-size: 5.5px; }
+  .instagram-study-copy { right: 18px; left: 18px; }
+  .instagram-study-copy h3 { font-size: clamp(27px, 3.6vw, 38px); }
+  .instagram-before-booking { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 899px) {
+  .instagram-section { padding: 78px 22px 26px; }
+  .instagram-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 40px 0 34px;
+  }
+  .instagram-heading h2 { font-size: clamp(64px, 12vw, 92px); }
+  .instagram-heading > p { max-width: 620px; font-size: 12px; }
+  .instagram-showcase { grid-template-columns: 1fr; gap: 14px; }
+  .instagram-profile-panel,
+  .instagram-profile-panel-content { min-height: 500px; }
+  .instagram-profile-panel-content { padding: 28px; }
+  .instagram-profile-core { margin: auto 0 24px; padding-top: 42px; }
+  .instagram-profile-stats span { font-size: 6px; }
+  .instagram-study-grid { min-height: 570px; }
+  .instagram-before-booking { margin: 48px 0 0; padding: 28px 0; }
+  .instagram-location-bar { margin: 22px 0 0; gap: 16px 20px; }
+  .instagram-location-bar > span { width: 100%; }
+  .instagram-disclaimer { margin: 17px 0 0; }
+}
+@media (max-width: 560px) {
+  .instagram-heading h2 { font-size: clamp(58px, 13.2vw, 76px); }
+  .instagram-profile-panel,
+  .instagram-profile-panel-content { min-height: 535px; }
+  .instagram-profile-panel-content { padding: 23px; }
+  .instagram-profile-core { gap: 15px; }
+  .instagram-avatar-large { width: 58px; height: 58px; font-size: 29px; }
+  .instagram-profile-copy > span { font-size: 6px; }
+  .instagram-profile-copy h3 { font-size: 29px; }
+  .instagram-profile-copy p { font-size: 10px; }
+  .instagram-profile-stats { gap: 5px; padding: 17px 0; }
+  .instagram-profile-stats strong { font-size: 23px; }
+  .instagram-profile-stats span { font-size: 5px; }
+  .instagram-profile-prices { gap: 9px; }
+  .instagram-profile-prices > div { gap: 8px; font-size: 6px; }
+  .instagram-profile-prices strong { font-size: 19px; }
+  .instagram-profile-actions { gap: 13px; }
+  .instagram-profile-follow { min-height: 48px; padding: 0 14px; font-size: 7px; }
+  .instagram-profile-booking { font-size: 6px; }
+  .instagram-study-grid {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 280px);
+    gap: 10px;
+  }
+  .instagram-study-card-main { grid-row: auto; }
+  .instagram-study-copy h3 { font-size: 38px; }
+  .instagram-study-card:not(.instagram-study-card-main) .instagram-study-copy h3 { font-size: 34px; }
+  .instagram-study-copy p { font-size: 9px; }
+  .instagram-before-booking { margin-top: 40px; }
+  .instagram-before-steps { grid-template-columns: 1fr; gap: 20px; }
+  .instagram-before-steps > div {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 14px;
+  }
+  .instagram-before-steps p { margin: 0; font-size: 9px; }
+  .instagram-location-bar { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .instagram-location-bar > span { margin: 0 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .instagram-study-image { transition: none !important; }
+}
