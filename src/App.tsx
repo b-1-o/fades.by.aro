@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import ScrollOrchestrator from "./components/ScrollOrchestrator";
+import CardSwap, { type CardSwapItem } from "./components/CardSwap";
 
 const PHONE = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
@@ -33,6 +34,42 @@ const services = [
     price: "$60",
   },
 ] as const;
+
+const storyCards: CardSwapItem[] = [
+  {
+    number: "01",
+    kicker: "THE CONSULTATION",
+    title: "Start with",
+    emphasis: "the person.",
+    description: "Every appointment begins with a conversation. The style you want, the way you wear it, the details that make it yours.",
+    foot: "LISTEN FIRST / THEN MAKE THE CUT",
+    image: photos.scissors,
+    alt: "Editorial close-up of a barber using scissors and a comb",
+    label: "STUDY 01 / CONSULTATION",
+  },
+  {
+    number: "02",
+    kicker: "THE SHAPE",
+    title: "Shape with",
+    emphasis: "intention.",
+    description: "Balanced proportions, controlled blending and a shape that works with you — not against your routine.",
+    foot: "FORM / BALANCE / CONTROL",
+    image: photos.detail,
+    alt: "Editorial close-up of precise clipper work",
+    label: "STUDY 02 / FORM & BALANCE",
+  },
+  {
+    number: "03",
+    kicker: "THE FINISH",
+    title: "Nothing left",
+    emphasis: "to chance.",
+    description: "Clean edges, considered texture and a final check from every angle. The difference lives in the finish.",
+    foot: "THE LAST DETAIL MATTERS",
+    image: photos.razor,
+    alt: "Editorial photograph of barbering tools arranged for a close finish",
+    label: "STUDY 03 / THE FINISH",
+  },
+];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -85,6 +122,8 @@ function PhotoFrame({
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<"haircut" | "beard">("haircut");
+  const [storyIndex, setStoryIndex] = useState(0);
+  const activeStory = storyCards[storyIndex] ?? storyCards[0];
   const galleryRef = useRef<HTMLDivElement | null>(null);
 
   const closeMenu = () => setMenuOpen(false);
@@ -222,7 +261,7 @@ function App() {
         </section>
 
         <section className="story-section" id="approach">
-          <div className="story-pin">
+          <div className="story-pin story-pin-swap">
             <div className="story-header">
               <div>
                 <span className="section-index">01 / THE APPROACH</span>
@@ -234,76 +273,45 @@ function App() {
               </div>
             </div>
 
-            <div className="story-stage">
-              <div className="story-panels">
-                <article className="story-panel" data-story-panel="0">
-                  <div className="story-panel-copy">
-                    <span className="story-panel-kicker">01 — THE CONSULTATION</span>
-                    <h3>Start with<br />the <em>person.</em></h3>
-                    <p>
-                      Every appointment begins with a conversation.
-                      The style you want, the way you wear it, the details
-                      that make it yours.
-                    </p>
-                    <span className="story-panel-foot">LISTEN FIRST / THEN MAKE THE CUT</span>
-                  </div>
-                  <div className="story-panel-visual">
-                    <PhotoFrame
-                      src={photos.scissors}
-                      alt="Editorial close-up of a barber using scissors and a comb"
-                      className="story-photo story-photo-one"
-                      label="STUDY 01 / CONSULTATION"
-                    />
-                  </div>
-                </article>
+            <div className="story-stage story-stage-swap">
+              <div className="story-current-copy" data-reveal>
+                <div className="story-current-meta">
+                  <span>{activeStory.number} — {activeStory.kicker}</span>
+                  <span>ARO / PROCESS</span>
+                </div>
+                <h3>{activeStory.title}<br /><em>{activeStory.emphasis}</em></h3>
+                <p>{activeStory.description}</p>
+                <span className="story-panel-foot">{activeStory.foot}</span>
 
-                <article className="story-panel" data-story-panel="1">
-                  <div className="story-panel-copy">
-                    <span className="story-panel-kicker">02 — THE SHAPE</span>
-                    <h3>Shape with<br /><em>intention.</em></h3>
-                    <p>
-                      Balanced proportions, controlled blending and a shape
-                      that works with you — not against your routine.
-                    </p>
-                    <span className="story-panel-foot">FORM / BALANCE / CONTROL</span>
-                  </div>
-                  <div className="story-panel-visual">
-                    <PhotoFrame
-                      src={photos.detail}
-                      alt="Editorial close-up of precise clipper work"
-                      className="story-photo story-photo-two"
-                      label="STUDY 02 / FORM & BALANCE"
-                    />
-                  </div>
-                </article>
-
-                <article className="story-panel" data-story-panel="2">
-                  <div className="story-panel-copy">
-                    <span className="story-panel-kicker">03 — THE FINISH</span>
-                    <h3>Nothing left<br />to <em>chance.</em></h3>
-                    <p>
-                      Clean edges, considered texture and a final check from
-                      every angle. The difference lives in the finish.
-                    </p>
-                    <span className="story-panel-foot">THE LAST DETAIL MATTERS</span>
-                  </div>
-                  <div className="story-panel-visual">
-                    <PhotoFrame
-                      src={photos.razor}
-                      alt="Editorial photograph of barbering tools arranged for a close finish"
-                      className="story-photo story-photo-three"
-                      label="STUDY 03 / THE FINISH"
-                    />
-                  </div>
-                </article>
+                <div className="story-switcher" aria-label="Choose a step in the process">
+                  {storyCards.map((card, index) => (
+                    <button
+                      className={"story-step" + (storyIndex === index ? " is-active" : "")}
+                      type="button"
+                      key={card.number}
+                      onClick={() => setStoryIndex(index)}
+                      aria-label={`Show step ${card.number}: ${card.kicker}`}
+                      aria-pressed={storyIndex === index}
+                    >
+                      {card.number}
+                    </button>
+                  ))}
+                  <span className="story-progress-caption">
+                    <strong>{activeStory.number}</strong> <i>/ 03</i>
+                  </span>
+                </div>
+                <span className="story-swipe-hint">SELECT A STEP OR MOVE THE FRONT CARD</span>
               </div>
 
-              <div className="story-progress" aria-label="Craft process steps">
-                <div className="story-progress-track"><span className="story-progress-fill" /></div>
-                <button className="story-step is-active" type="button" data-story-step="0" aria-label="Step 1: Consultation" aria-current="step">01</button>
-                <button className="story-step" type="button" data-story-step="1" aria-label="Step 2: Shape">02</button>
-                <button className="story-step" type="button" data-story-step="2" aria-label="Step 3: Finish">03</button>
-                <span className="story-progress-caption"><strong className="story-current">01</strong> / 03</span>
+              <div className="story-card-area" data-reveal>
+                <CardSwap
+                  items={storyCards}
+                  activeIndex={storyIndex}
+                  onChange={setStoryIndex}
+                  delay={6200}
+                  autoPlay
+                />
+                <span className="story-card-note">DRAG TO ROTATE <i>—</i> 01 / 03</span>
               </div>
             </div>
 
@@ -435,6 +443,79 @@ function App() {
             <p>EDITORIAL PHOTOGRAPHY. ARO'S ACTUAL CLIENT WORK IS AVAILABLE ON HIS INSTAGRAM.</p>
             <a href={INSTAGRAM} target="_blank" rel="noreferrer">VIEW @FADES.BY.ARO <Arrow diagonal /></a>
           </div>
+        </section>
+
+        <section className="instagram-section" id="instagram">
+          <div className="section-meta" data-reveal>
+            <span>04 — FOLLOW THE WORK</span>
+            <span>THE LATEST FROM ARO</span>
+          </div>
+
+          <div className="instagram-layout">
+            <div className="instagram-copy" data-reveal>
+              <span className="overline">BEHIND THE CHAIR / ON INSTAGRAM</span>
+              <h2>See the work.<br /><em>Follow the craft.</em></h2>
+              <p>
+                Fresh cuts, clean fades and the small details behind every appointment.
+                Follow Aro for the work that happens between visits.
+              </p>
+              <a className="button button-gold instagram-follow" href={INSTAGRAM} target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" className="instagram-icon-dot" />
+                </svg>
+                FOLLOW @FADES.BY.ARO <Arrow diagonal />
+              </a>
+
+              <div className="instagram-facts">
+                <div><strong>25</strong><span>YEARS OF EXPERIENCE</span></div>
+                <div><strong>01</strong><span>BARBER / ONE CHAIR</span></div>
+                <div><strong>NOHO</strong><span>NORTH HOLLYWOOD, CA</span></div>
+              </div>
+            </div>
+
+            <div className="instagram-profile-card" data-reveal>
+              <div className="instagram-profile-head">
+                <div className="instagram-avatar">A<span>.</span></div>
+                <div className="instagram-profile-identity">
+                  <strong>@fades.by.aro</strong>
+                  <span>BARBER / NORTH HOLLYWOOD, CA</span>
+                </div>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Open Aro's Instagram profile">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" className="instagram-icon-dot" />
+                  </svg>
+                </a>
+              </div>
+
+              <div className="instagram-editorial-grid" aria-label="Editorial barbering image studies">
+                <figure className="instagram-tile instagram-tile-main">
+                  <img src={photos.hero} alt="Editorial reference photograph of barber clipper work" loading="lazy" decoding="async" />
+                  <figcaption>01 / THE CRAFT</figcaption>
+                </figure>
+                <figure className="instagram-tile">
+                  <img src={photos.detail} alt="Editorial reference photograph of a precise fade detail" loading="lazy" decoding="async" />
+                  <figcaption>02 / PRECISION</figcaption>
+                </figure>
+                <figure className="instagram-tile">
+                  <img src={photos.razor} alt="Editorial reference photograph of barbering tools" loading="lazy" decoding="async" />
+                  <figcaption>03 / FINISH</figcaption>
+                </figure>
+              </div>
+
+              <div className="instagram-profile-foot">
+                <span>EDITORIAL IMAGE STUDIES</span>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer">VIEW PROFILE <Arrow diagonal /></a>
+              </div>
+            </div>
+          </div>
+
+          <p className="instagram-disclaimer">
+            THESE ARE EDITORIAL REFERENCES, NOT ARO'S CLIENT PHOTOS. SEE HIS ACTUAL CUTS AND LATEST WORK ON INSTAGRAM.
+          </p>
         </section>
 
         <section className="appointment-section" id="booking">
