@@ -289,7 +289,21 @@ export default function ScrollOrchestrator() {
 
         if (progressFill) story.to(progressFill, { scaleY: 1, duration: 2.8, ease: "none" }, 0);
 
+        const stepCleanups: Array<() => void> = [];
+        steps.forEach((step, index) => {
+          const jumpToStep = () => {
+            const trigger = story.scrollTrigger;
+            if (!trigger) return;
+            const chapterStops = [0.03, 0.39, 0.74];
+            const target = trigger.start + (trigger.end - trigger.start) * chapterStops[index];
+            lenis.scrollTo(target, { duration: 0.9 });
+          };
+          step.addEventListener("click", jumpToStep);
+          stepCleanups.push(() => step.removeEventListener("click", jumpToStep));
+        });
+
         return () => {
+          stepCleanups.forEach((cleanup) => cleanup());
           document.documentElement.classList.remove("story-scenes-ready");
           story.scrollTrigger?.kill();
           story.kill();

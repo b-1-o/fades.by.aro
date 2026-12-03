@@ -305,7 +305,7 @@ function App() {
 
               <div className="story-progress" aria-label="Craft process steps">
                 <div className="story-progress-track"><span className="story-progress-fill" /></div>
-                <button className="story-step is-active" type="button" data-story-step="0" aria-label="Step 1: Consultation">01</button>
+                <button className="story-step is-active" type="button" data-story-step="0" aria-label="Step 1: Consultation" aria-current="step">01</button>
                 <button className="story-step" type="button" data-story-step="1" aria-label="Step 2: Shape">02</button>
                 <button className="story-step" type="button" data-story-step="2" aria-label="Step 3: Finish">03</button>
                 <span className="story-progress-caption"><strong className="story-current">01</strong> / 03</span>
