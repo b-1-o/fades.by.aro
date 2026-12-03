@@ -375,18 +375,6 @@ a:hover .arrow { transform: translate(3px,-2px); }
   .service-option-main small { font-size: 8px; }
   .service-option-price { font-size: 24px; }
   .service-summary { padding: 19px 15px; }
-  .work-section { padding-top: 73px; }
-  .work-heading { padding: 45px 0 28px; align-items: flex-start; flex-direction: column; gap: 21px; }
-  .work-heading h2 { font-size: clamp(70px,15vw,100px); }
-  .work-controls { width: 100%; justify-content: flex-end; }
-  .work-controls > span { margin-right: auto; }
-  .work-controls button { width: 44px; height: 44px; }
-  .work-track { margin: 0 -22px; padding: 0 22px 13px; gap: 12px; }
-  .work-card { flex-basis: min(78vw,360px); height: clamp(340px,100vw,460px); }
-  .work-card-wide { flex-basis: min(88vw,420px); }
-  .work-disclaimer { margin: 18px 0 0; align-items: flex-start; flex-wrap: wrap; }
-  .work-disclaimer p { flex: 1; font-size: 6px; }
-  .work-disclaimer a { margin-left: 38px; }
   .appointment-section { min-height: 560px; padding: 75px 24px; }
   .appointment-image { background-position: 57% center; }
   .appointment-content h2 { font-size: clamp(70px,15vw,105px); }
@@ -510,23 +498,6 @@ body { scroll-behavior: smooth; }
     linear-gradient(145deg, rgba(97,72,50,.28), rgba(255,255,255,.022));
   box-shadow: 0 22px 54px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.09);
 }
-.work-section {
-  background:
-    radial-gradient(ellipse at 15% 42%, rgba(97,72,50,.14), transparent 28%),
-    linear-gradient(180deg, #11110e, #17150f 52%, #10100e);
-}
-.work-card {
-  border: 1px solid rgba(196,173,126,.2);
-  box-shadow: 0 24px 54px rgba(0,0,0,.3);
-  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
-}
-.work-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 34px 72px rgba(0,0,0,.42), 0 0 0 1px rgba(196,173,126,.18);
-}
-.work-card img { will-change: transform; }
-.work-card-number { font-size: 8px; }
-.work-card-caption { text-shadow: 0 5px 20px rgba(0,0,0,.38); }
 .appointment-section { background: #1d1913; }
 .appointment-image { will-change: transform; filter: none; }
 .appointment-overlay { background: linear-gradient(90deg,rgba(12,11,9,.95) 0%,rgba(12,11,9,.68) 48%,rgba(12,11,9,.14) 100%),linear-gradient(0deg,rgba(12,11,9,.5),transparent 48%); }
@@ -775,12 +746,10 @@ body::before, .photo-grain { display: none !important; }
 .photo-frame,
 .story-photo,
 .service-photo,
-.work-card,
 .visit-photo {
   border-radius: var(--radius-card);
 }
-.photo-frame img,
-.work-card img {
+.photo-frame img {
   border-radius: inherit;
 }
 .story-photo {
@@ -790,26 +759,6 @@ body::before, .photo-grain { display: none !important; }
 .service-photo {
   border: 1px solid rgba(196,173,126,.28);
   box-shadow: 0 22px 54px rgba(0,0,0,.26);
-}
-.work-card {
-  border-color: rgba(196,173,126,.26);
-  box-shadow: 0 20px 48px rgba(0,0,0,.28);
-}
-.work-card::after { border-radius: inherit; }
-.work-controls button {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(196,173,126,.4);
-  background: rgba(255,255,255,.035);
-  color: var(--paper);
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
-}
-.work-controls button:hover {
-  color: var(--ink);
-  background: var(--gold-light);
-  border-color: var(--gold-light);
-  transform: translateY(-2px);
 }
 
 /* Services become deliberate cards instead of flat rows */
@@ -964,19 +913,12 @@ body::before, .photo-grain { display: none !important; }
   .visit-photo { height: 290px; }
   .mobile-booking { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 }
-@media (hover: hover) and (pointer: fine) {
-  .work-card { transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
-  .work-card:hover { transform: translateY(-3px); }
-}
 @media (prefers-reduced-motion: reduce) {
   .button,
   .nav-appointment,
   .quiet-link,
-  .work-controls button,
   .service-option { transition: none !important; }
   .button:hover,
-  .work-card:hover,
-  .work-controls button:hover,
   .service-option:hover { transform: none !important; }
 }
 
@@ -1893,7 +1835,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-study-grid { min-height: 580px; }
   .instagram-profile-panel-content { padding: 25px; }
   .instagram-profile-core { gap: 15px; }
-  .instagram-profile-stats span { font-size: 5.5px; }
   .instagram-study-copy { right: 18px; left: 18px; }
   .instagram-study-copy h3 { font-size: clamp(27px, 3.6vw, 38px); }
   .instagram-before-booking { grid-template-columns: 1fr; gap: 28px; }
@@ -1912,7 +1853,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-profile-panel-content { min-height: 500px; }
   .instagram-profile-panel-content { padding: 28px; }
   .instagram-profile-core { margin: auto 0 24px; padding-top: 42px; }
-  .instagram-profile-stats span { font-size: 6px; }
   .instagram-study-grid { min-height: 570px; }
   .instagram-before-booking { margin: 48px 0 0; padding: 28px 0; }
   .instagram-location-bar { margin: 22px 0 0; gap: 16px 20px; }
@@ -1929,9 +1869,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-profile-copy > span { font-size: 6px; }
   .instagram-profile-copy h3 { font-size: 29px; }
   .instagram-profile-copy p { font-size: 10px; }
-  .instagram-profile-stats { gap: 5px; padding: 17px 0; }
-  .instagram-profile-stats strong { font-size: 23px; }
-  .instagram-profile-stats span { font-size: 5px; }
   .instagram-profile-prices { gap: 9px; }
   .instagram-profile-prices > div { gap: 8px; font-size: 6px; }
   .instagram-profile-prices strong { font-size: 19px; }
