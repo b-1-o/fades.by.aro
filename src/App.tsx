@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import ScrollOrchestrator from "./components/ScrollOrchestrator";
 import CardSwap, { type CardSwapItem } from "./components/CardSwap";
+import SpotlightCard from "./components/SpotlightCard";
 
 const PHONE = "(747) 216-9444";
 const PHONE_LINK = "tel:+17472169444";
@@ -447,77 +448,180 @@ function App() {
 
         <section className="instagram-section" id="instagram">
           <div className="section-meta" data-reveal>
-            <span>04 — FOLLOW THE WORK</span>
-            <span>THE LATEST FROM ARO</span>
+            <span>04 — THE SOCIAL JOURNAL</span>
+            <span>REAL WORK / @FADES.BY.ARO</span>
           </div>
 
-          <div className="instagram-layout">
-            <div className="instagram-copy" data-reveal>
-              <span className="overline">BEHIND THE CHAIR / ON INSTAGRAM</span>
-              <h2>See the work.<br /><em>Follow the craft.</em></h2>
-              <p>
-                Fresh cuts, clean fades and the small details behind every appointment.
-                Follow Aro for the work that happens between visits.
-              </p>
-              <a className="button button-gold instagram-follow" href={INSTAGRAM} target="_blank" rel="noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" className="instagram-icon-dot" />
-                </svg>
-                FOLLOW @FADES.BY.ARO <Arrow diagonal />
-              </a>
-              <a className="instagram-booking-link" href={BOOKING} target="_blank" rel="noreferrer">
-                BOOK AN APPOINTMENT <Arrow diagonal />
-              </a>
-
-              <div className="instagram-facts">
-                <div><strong>25</strong><span>YEARS OF EXPERIENCE</span></div>
-                <div><strong>01</strong><span>BARBER / ONE CHAIR</span></div>
-                <div><strong>NOHO</strong><span>NORTH HOLLYWOOD, CA</span></div>
-              </div>
+          <div className="instagram-heading" data-reveal>
+            <div>
+              <span className="overline">BEHIND THE CHAIR / IN REAL TIME</span>
+              <h2>The work lives<br /><em>beyond the chair.</em></h2>
             </div>
+            <p>
+              Aro's Instagram is the place to see his actual client work, recent cuts and the
+              details that make each result different. Browse the profile before you book,
+              save a reference, and come ready to talk through what works for you.
+            </p>
+          </div>
 
-            <div className="instagram-profile-card" data-reveal>
-              <div className="instagram-profile-head">
-                <div className="instagram-avatar">A<span>.</span></div>
-                <div className="instagram-profile-identity">
-                  <strong>@fades.by.aro</strong>
-                  <span>BARBER / NORTH HOLLYWOOD, CA</span>
+          <div className="instagram-showcase">
+            <SpotlightCard
+              className="instagram-profile-panel"
+              theme="dark"
+              spotlightColor="rgba(211, 187, 137, 0.58)"
+              intensity={0.2}
+              spotlightSize={340}
+              softness={0.82}
+              borderGlow={0.78}
+              proximity={110}
+              smoothing={0.24}
+              flare
+            >
+              <div className="instagram-profile-panel-content">
+                <div className="instagram-card-label">
+                  <span>ARO / THE PROFILE</span>
+                  <span>01 — 04</span>
                 </div>
-                <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Open Aro's Instagram profile">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" className="instagram-icon-dot" />
-                  </svg>
-                </a>
-              </div>
 
-              <div className="instagram-editorial-grid" aria-label="Editorial barbering image studies">
-                <figure className="instagram-tile instagram-tile-main">
-                  <img src={photos.hero} alt="Editorial reference photograph of barber clipper work" loading="lazy" decoding="async" />
-                  <figcaption>01 / THE CRAFT</figcaption>
-                </figure>
-                <figure className="instagram-tile">
-                  <img src={photos.detail} alt="Editorial reference photograph of a precise fade detail" loading="lazy" decoding="async" />
-                  <figcaption>02 / PRECISION</figcaption>
-                </figure>
-                <figure className="instagram-tile">
-                  <img src={photos.razor} alt="Editorial reference photograph of barbering tools" loading="lazy" decoding="async" />
-                  <figcaption>03 / FINISH</figcaption>
-                </figure>
-              </div>
+                <div className="instagram-profile-core">
+                  <div className="instagram-avatar-large">A<span>.</span></div>
+                  <div className="instagram-profile-copy">
+                    <span>BARBER / NORTH HOLLYWOOD, CA</span>
+                    <h3>@fades.by.aro</h3>
+                    <p>
+                      Twenty-five years of experience, one chair and a personal approach to
+                      every cut. Follow the profile for Aro's real work from behind the chair.
+                    </p>
+                  </div>
+                </div>
 
-              <div className="instagram-profile-foot">
-                <span>EDITORIAL IMAGE STUDIES</span>
-                <a href={INSTAGRAM} target="_blank" rel="noreferrer">VIEW PROFILE <Arrow diagonal /></a>
+                <div className="instagram-profile-stats">
+                  <div><strong>25</strong><span>YEARS OF EXPERIENCE</span></div>
+                  <div><strong>01</strong><span>BARBER / ONE CHAIR</span></div>
+                  <div><strong>NOHO</strong><span>NORTH HOLLYWOOD</span></div>
+                </div>
+
+                <div className="instagram-profile-prices">
+                  <div><span>THE HAIRCUT</span><strong>$40</strong></div>
+                  <div><span>HAIRCUT + BEARD</span><strong>$60</strong></div>
+                </div>
+
+                <div className="instagram-profile-actions">
+                  <a className="button button-gold instagram-profile-follow" href={INSTAGRAM} target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" className="instagram-icon-dot" />
+                    </svg>
+                    OPEN INSTAGRAM <Arrow diagonal />
+                  </a>
+                  <a className="instagram-profile-booking" href={BOOKING} target="_blank" rel="noreferrer">
+                    BOOK ON BOOKSY <Arrow diagonal />
+                  </a>
+                </div>
+
+                <span className="instagram-profile-note">FOLLOW THE PROFILE FOR ACTUAL CLIENT CUTS & RECENT WORK</span>
+              </div>
+            </SpotlightCard>
+
+            <div className="instagram-study-grid">
+              <SpotlightCard
+                className="instagram-study-card instagram-study-card-main"
+                theme="dark"
+                spotlightColor="rgba(220, 194, 142, 0.62)"
+                intensity={0.17}
+                spotlightSize={290}
+                softness={0.78}
+                borderGlow={0.7}
+                proximity={95}
+                smoothing={0.22}
+              >
+                <img className="instagram-study-image" src={photos.hero} alt="Editorial reference image of barber clipper work" loading="lazy" decoding="async" />
+                <span className="instagram-study-shade" aria-hidden="true" />
+                <div className="instagram-study-top"><span>02 / FORM STUDY</span><span>EDITORIAL</span></div>
+                <div className="instagram-study-copy">
+                  <span>THE FADE</span>
+                  <h3>Clean transitions.<br /><em>Confident shape.</em></h3>
+                  <p>A closer look at gradient, balance and how a cut frames the face.</p>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard
+                className="instagram-study-card"
+                theme="dark"
+                spotlightColor="rgba(220, 194, 142, 0.55)"
+                intensity={0.15}
+                spotlightSize={230}
+                softness={0.82}
+                borderGlow={0.62}
+                proximity={85}
+                smoothing={0.24}
+              >
+                <img className="instagram-study-image" src={photos.detail} alt="Editorial reference image of precise fade detailing" loading="lazy" decoding="async" />
+                <span className="instagram-study-shade" aria-hidden="true" />
+                <div className="instagram-study-top"><span>03 / DETAIL STUDY</span><span>EDITORIAL</span></div>
+                <div className="instagram-study-copy">
+                  <span>THE SHAPE</span>
+                  <h3>Texture with<br /><em>intention.</em></h3>
+                  <p>Shape and texture that work with your routine.</p>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard
+                className="instagram-study-card"
+                theme="dark"
+                spotlightColor="rgba(220, 194, 142, 0.55)"
+                intensity={0.15}
+                spotlightSize={230}
+                softness={0.82}
+                borderGlow={0.62}
+                proximity={85}
+                smoothing={0.24}
+              >
+                <img className="instagram-study-image" src={photos.razor} alt="Editorial reference image of barbering tools and finishing details" loading="lazy" decoding="async" />
+                <span className="instagram-study-shade" aria-hidden="true" />
+                <div className="instagram-study-top"><span>04 / FINISH STUDY</span><span>EDITORIAL</span></div>
+                <div className="instagram-study-copy">
+                  <span>THE FINISH</span>
+                  <h3>Every edge<br /><em>has a purpose.</em></h3>
+                  <p>Clean lines, considered details and a polished finish.</p>
+                </div>
+              </SpotlightCard>
+            </div>
+          </div>
+
+          <div className="instagram-before-booking">
+            <div className="instagram-before-heading">
+              <span className="overline">A BETTER APPOINTMENT STARTS HERE</span>
+              <h3>Come with an idea.<br /><em>Leave room for expertise.</em></h3>
+            </div>
+
+            <div className="instagram-before-steps">
+              <div>
+                <span>01 / FIND YOUR DIRECTION</span>
+                <p>Browse Aro's real client work on Instagram and save a look that feels close to what you have in mind.</p>
+              </div>
+              <div>
+                <span>02 / TALK THROUGH THE DETAILS</span>
+                <p>Bring up your hair texture, how you usually style it and how much upkeep you want between visits.</p>
+              </div>
+              <div>
+                <span>03 / RESERVE YOUR CHAIR</span>
+                <p>Choose a haircut or haircut and beard appointment, then confirm the available time directly on Booksy.</p>
               </div>
             </div>
+          </div>
+
+          <div className="instagram-location-bar">
+            <span>ARO THE BARBER / NORTH HOLLYWOOD</span>
+            <a href={MAPS} target="_blank" rel="noreferrer">12911 SHERMAN WAY <Arrow diagonal /></a>
+            <a href={PHONE_LINK}>CALL (747) 216-9444 <Arrow diagonal /></a>
+            <a href={BOOKING} target="_blank" rel="noreferrer">CHECK BOOKSY <Arrow diagonal /></a>
           </div>
 
           <p className="instagram-disclaimer">
-            THESE ARE EDITORIAL REFERENCES, NOT ARO'S CLIENT PHOTOS. SEE HIS ACTUAL CUTS AND LATEST WORK ON INSTAGRAM.
+            THE THREE IMAGE STUDIES ARE EDITORIAL REFERENCES, NOT ARO'S CLIENT PHOTOS.
+            HIS ACTUAL CUTS AND LATEST WORK ARE SHARED ON @FADES.BY.ARO.
           </p>
         </section>
 
