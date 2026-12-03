@@ -8,11 +8,11 @@ const BOOKING = "https://booksy.com/en-us/1305594_oldcut_barber-shop_134655_los-
 const MAPS = "https://www.google.com/maps/search/?api=1&query=12911+Sherman+Way%2C+North+Hollywood%2C+CA+91605";
 
 const photos = {
-  hero: "https://images.pexels.com/photos/9992817/pexels-photo-9992817.jpeg?auto=compress&cs=tinysrgb&w=1800",
-  scissors: "https://images.pexels.com/photos/7447150/pexels-photo-7447150.jpeg?auto=compress&cs=tinysrgb&w=1500",
-  detail: "https://images.pexels.com/photos/10775080/pexels-photo-10775080.jpeg?auto=compress&cs=tinysrgb&w=1500",
-  interior: "https://images.pexels.com/photos/7518728/pexels-photo-7518728.jpeg?auto=compress&cs=tinysrgb&w=1500",
-  razor: "https://images.pexels.com/photos/7697280/pexels-photo-7697280.jpeg?auto=compress&cs=tinysrgb&w=1500",
+  hero: "https://images.pexels.com/photos/9992817/pexels-photo-9992817.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  scissors: "https://images.pexels.com/photos/7447150/pexels-photo-7447150.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  detail: "https://images.pexels.com/photos/10775080/pexels-photo-10775080.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  interior: "https://images.pexels.com/photos/7518728/pexels-photo-7518728.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  razor: "https://images.pexels.com/photos/7697280/pexels-photo-7697280.jpeg?auto=compress&cs=tinysrgb&w=1000",
 };
 
 const services = [
@@ -58,11 +58,7 @@ function Wordmark() {
 function SplitText({ text, className = "" }: { text: string; className?: string }) {
   return (
     <span className={"split-text " + className} aria-hidden="true">
-      {Array.from(text).map((character, index) => (
-        <span className="split-char" key={index}>
-          {character === " " ? "\u00a0" : character}
-        </span>
-      ))}
+      {text}
     </span>
   );
 }
@@ -80,9 +76,8 @@ function PhotoFrame({
 }) {
   return (
     <figure className={("photo-frame " + className).trim()}>
-      <img src={src} alt={alt} loading="lazy" />
-      <span className="photo-grain" aria-hidden="true" />
-      {label ? <figcaption>{label}</figcaption> : null}
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+            {label ? <figcaption>{label}</figcaption> : null}
     </figure>
   );
 }
@@ -134,7 +129,7 @@ function App() {
           <a href="#services" onClick={closeMenu}>SERVICES</a>
           <a href="#work" onClick={closeMenu}>THE WORK</a>
           <a href="#visit" onClick={closeMenu}>FIND ARO</a>
-          <a className="nav-appointment" href={BOOKING} target="_blank" rel="noreferrer" onClick={closeMenu} data-magnetic>
+          <a className="nav-appointment" href={BOOKING} target="_blank" rel="noreferrer" onClick={closeMenu}>
             BOOK AN APPOINTMENT <Arrow diagonal />
           </a>
         </nav>
@@ -161,7 +156,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button button-gold" href={BOOKING} target="_blank" rel="noreferrer" data-magnetic>
+              <a className="button button-gold" href={BOOKING} target="_blank" rel="noreferrer">
                 RESERVE YOUR CHAIR <Arrow diagonal />
               </a>
               <a className="quiet-link" href="#approach">
@@ -177,12 +172,13 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-photo-card" data-tilt data-spotlight>
+            <div className="hero-photo-card">
               <img
                 className="hero-photo-image"
                 src={photos.hero}
                 alt="Editorial photograph of a barber carefully shaping a haircut with clippers"
                 fetchPriority="high"
+                decoding="async"
               />
               <span className="photo-grain" aria-hidden="true" />
               <div className="hero-photo-shade" />
@@ -353,11 +349,11 @@ function App() {
               {services.map((service) => (
                 <button
                   type="button"
-                  className={"service-option spotlight-target" + (selected === service.id ? " is-selected" : "")}
+                  className={"service-option" + (selected === service.id ? " is-selected" : "")}
                   key={service.id}
                   onClick={() => setSelected(service.id)}
                   aria-pressed={selected === service.id}
-                  data-spotlight
+                 
                 >
                   <span className="service-option-number">{service.number}</span>
                   <span className="service-option-main">
@@ -378,7 +374,7 @@ function App() {
                   <strong>{selectedService.name}</strong>
                   <span>{selectedService.price}</span>
                 </div>
-                <a className="button button-gold service-book" href={BOOKING} target="_blank" rel="noreferrer" data-magnetic>
+                <a className="button button-gold service-book" href={BOOKING} target="_blank" rel="noreferrer">
                   CONTINUE TO BOOKSY <Arrow diagonal />
                 </a>
                 <p>Choose Aro when confirming your barber on Booksy.</p>
@@ -409,26 +405,26 @@ function App() {
           </div>
 
           <div className="work-track" ref={galleryRef}>
-            <a className="work-card work-card-wide" href={INSTAGRAM} target="_blank" rel="noreferrer" data-cursor="VIEW">
-              <img src={photos.razor} alt="Editorial photograph of barbering tools and a clean workspace" loading="lazy" />
+            <a className="work-card work-card-wide" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.razor} alt="Editorial photograph of barbering tools and a clean workspace" loading="lazy" decoding="async" />
               <span className="work-card-number">01 / TECHNIQUE</span>
               <span className="work-card-caption">The quiet confidence<br />of a clean finish.</span>
               <span className="work-card-arrow"><Arrow diagonal /></span>
             </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer" data-cursor="VIEW">
-              <img src={photos.detail} alt="Editorial close-up of clipper work and hair texture" loading="lazy" />
+            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.detail} alt="Editorial close-up of clipper work and hair texture" loading="lazy" decoding="async" />
               <span className="work-card-number">02 / PRECISION</span>
               <span className="work-card-caption">Every line<br />has a reason.</span>
               <span className="work-card-arrow"><Arrow diagonal /></span>
             </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer" data-cursor="VIEW">
-              <img src={photos.scissors} alt="Editorial close-up of a barber's scissors and comb" loading="lazy" />
+            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.scissors} alt="Editorial close-up of a barber's scissors and comb" loading="lazy" decoding="async" />
               <span className="work-card-number">03 / CRAFT</span>
               <span className="work-card-caption">Patience in<br />every detail.</span>
               <span className="work-card-arrow"><Arrow diagonal /></span>
             </a>
-            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer" data-cursor="VIEW">
-              <img src={photos.interior} alt="Editorial photograph of a barbershop interior" loading="lazy" />
+            <a className="work-card" href={INSTAGRAM} target="_blank" rel="noreferrer">
+              <img src={photos.interior} alt="Editorial photograph of a barbershop interior" loading="lazy" decoding="async" />
               <span className="work-card-number">04 / ATMOSPHERE</span>
               <span className="work-card-caption">A place to<br />take your time.</span>
               <span className="work-card-arrow"><Arrow diagonal /></span>
@@ -449,7 +445,7 @@ function App() {
             <span className="overline">YOUR TIME. YOUR CHAIR.</span>
             <h2>Make room<br />for a <em>better cut.</em></h2>
             <p>25 years of experience. One focused appointment at a time.</p>
-            <a className="button button-ivory" href={BOOKING} target="_blank" rel="noreferrer" data-magnetic>
+            <a className="button button-ivory" href={BOOKING} target="_blank" rel="noreferrer">
               RESERVE YOUR APPOINTMENT <Arrow diagonal />
             </a>
           </div>
@@ -483,7 +479,7 @@ function App() {
 
             <div className="visit-details" data-reveal>
               <div className="visit-photo">
-                <img src={photos.interior} alt="Editorial image of a classic barbershop interior" loading="lazy" />
+                <img src={photos.interior} alt="Editorial image of a classic barbershop interior" loading="lazy" decoding="async" />
                 <span>OLDCUT / NORTH HOLLYWOOD</span>
               </div>
               <div className="visit-contact">
@@ -500,7 +496,7 @@ function App() {
         <Wordmark />
         <span className="footer-note">PRECISION IS A PRACTICE.</span>
         <span className="footer-copy">© {new Date().getFullYear()} ARO THE BARBER</span>
-        <a href="#top" className="back-top" data-magnetic>BACK TO TOP ↑</a>
+        <a href="#top" className="back-top">BACK TO TOP ↑</a>
       </footer>
 
       <div className="mobile-booking">
