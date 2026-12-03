@@ -134,6 +134,33 @@ function App() {
     <div className="site-shell">
       <ScrollOrchestrator />
 
+      <div className="global-flux-wrap" aria-hidden="true">
+        <FluxLines
+          className="global-flux-canvas"
+          colors={["#cbb27d", "#847451", "#e2d2ad", "#514630"]}
+          speed={0.16}
+          scale={2}
+          turbulence={0.74}
+          fluidity={0.14}
+          rimWidth={0.16}
+          sharpness={2.8}
+          shimmer={1.35}
+          glow={1.2}
+          lineWidth={0.6}
+          flowDirection="down"
+          mouseInteraction
+          mouseStrength={0.62}
+          mouseRadius={0.3}
+          mouseDampening={0.22}
+          clickSwirl
+          intro
+          transparent
+          opacity={0.42}
+          dpr={1}
+          mixBlendMode="screen"
+        />
+      </div>
+
       <div className="ambient-field" aria-hidden="true">
         <span className="ambient-glow ambient-glow-one" />
         <span className="ambient-glow ambient-glow-two" />
@@ -169,71 +196,56 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <div className="eyebrow hero-kicker">
-              <span className="eyebrow-rule" />
-              ARO THE BARBER
-              <span className="eyebrow-index">— NORTH HOLLYWOOD</span>
+        <section className="hero hero-editorial" id="top">
+          <div className="hero-photo-card hero-photo-card-editorial">
+            <img
+              className="hero-photo-image"
+              src={photos.hero}
+              alt="Editorial photograph of a barber carefully shaping a haircut with clippers"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className="hero-photo-shade hero-photo-shade-editorial" />
+
+            <div className="hero-photo-top">
+              <span>ARO THE BARBER</span>
+              <span>NORTH HOLLYWOOD / CALIFORNIA</span>
             </div>
 
-            <h1 className="hero-title" aria-label="The art of the fade.">
-              <span className="hero-title-line"><SplitText text="THE ART" /></span>
-              <span className="hero-title-line"><SplitText text="OF THE" /></span>
-              <span className="hero-title-line hero-title-accent"><SplitText text="FADE." /></span>
-            </h1>
+            <div className="hero-card-content">
+              <div className="eyebrow hero-kicker">
+                <span className="eyebrow-rule" />
+                ARO THE BARBER
+                <span className="eyebrow-index">— BY APPOINTMENT</span>
+              </div>
 
-            <p className="hero-description">
-              Twenty-five years behind the chair.
-              A personal approach to the details that make a cut yours.
-            </p>
+              <h1 className="hero-title" aria-label="The art of the fade.">
+                <span className="hero-title-line"><SplitText text="THE ART" /></span>
+                <span className="hero-title-line"><SplitText text="OF THE" /></span>
+                <span className="hero-title-line hero-title-accent"><SplitText text="FADE." /></span>
+              </h1>
 
-            <div className="hero-actions">
-              <a className="button button-gold" href={BOOKING} target="_blank" rel="noreferrer">
-                RESERVE YOUR CHAIR <Arrow diagonal />
-              </a>
-              <a className="quiet-link" href="#approach">
-                DISCOVER THE CRAFT <span>↓</span>
-              </a>
+              <p className="hero-description">
+                Twenty-five years behind the chair.
+                A personal approach to the details that make a cut yours.
+              </p>
+
+              <div className="hero-actions">
+                <a className="button button-gold" href={BOOKING} target="_blank" rel="noreferrer">
+                  RESERVE YOUR CHAIR <Arrow diagonal />
+                </a>
+                <a className="quiet-link" href="#approach">
+                  DISCOVER THE CRAFT <span>↓</span>
+                </a>
+              </div>
             </div>
 
-            <div className="hero-bottom">
+            <div className="hero-photo-bottom">
+              <span>PRECISION IN EVERY DETAIL</span>
               <span>25 YEARS OF CRAFT</span>
-              <span className="hero-bottom-rule" />
-              <span>EST. NORTH HOLLYWOOD, CA</span>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-photo-card">
-              <img
-                className="hero-photo-image"
-                src={photos.hero}
-                alt="Editorial photograph of a barber carefully shaping a haircut with clippers"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="hero-photo-shade" />
-              <div className="hero-photo-top">
-                <span>THE BARBER'S POINT OF VIEW</span>
-                <span>NO. 001</span>
-              </div>
-              <div className="hero-photo-bottom">
-                <span>PRECISION IN EVERY DETAIL</span>
-                <span>34° 11' N</span>
-              </div>
-            </div>
-
-            <div className="hero-stamp" aria-hidden="true">
-              <span>25 YEARS</span>
-              <strong>ARO</strong>
-              <span>OF EXPERIENCE</span>
-            </div>
-            <div className="hero-side-caption">A PERSONAL STANDARD. NEVER A TEMPLATE.</div>
-            <div className="hero-index">01 <i>/</i> 04</div>
-          </div>
-
-          <div className="hero-side-vertical">ARO — BARBERING — NORTH HOLLYWOOD</div>
           <a className="hero-scroll-cue" href="#approach" aria-label="Scroll to explore">
             <span className="scroll-cue-line" />
             <span>SCROLL TO EXPLORE</span>
@@ -388,33 +400,6 @@ function App() {
         </section>
 
         <section className="instagram-section" id="instagram">
-          <div className="instagram-flux-wrap" aria-hidden="true">
-            <FluxLines
-              className="instagram-flux-canvas"
-              colors={["#cbb27d", "#847451", "#e2d2ad", "#514630"]}
-              speed={0.22}
-              scale={1.85}
-              turbulence={0.82}
-              fluidity={0.13}
-              rimWidth={0.18}
-              sharpness={2.65}
-              shimmer={1.2}
-              glow={1.35}
-              lineWidth={0.75}
-              flowDirection="down"
-              mouseInteraction
-              mouseStrength={0.82}
-              mouseRadius={0.32}
-              mouseDampening={0.2}
-              clickSwirl
-              intro
-              transparent
-              opacity={0.46}
-              dpr={1}
-              mixBlendMode="screen"
-            />
-          </div>
-
           <div className="section-meta" data-reveal>
             <span>03 — THE SOCIAL JOURNAL</span>
             <span>REAL WORK / @FADES.BY.ARO</span>
