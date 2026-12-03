@@ -1520,3 +1520,20 @@ body::before, .photo-grain { display: none !important; }
   .instagram-profile-head > a { transition: none !important; }
   .card-swap-card[data-position] { transform: translate(-50%,-50%) !important; }
 }
+
+.instagram-booking-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 0 13px;
+  color: #bdb5a7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  transition: color .2s ease;
+}
+.instagram-booking-link:hover { color: #e9e5dc; }
+.instagram-booking-link .arrow { width: 13px; height: 13px; }
+@media (max-width: 899px) {
+  .instagram-booking-link { margin-left: 0; }
+}

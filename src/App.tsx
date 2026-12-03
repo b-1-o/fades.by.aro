@@ -311,7 +311,7 @@ function App() {
                   delay={6200}
                   autoPlay
                 />
-                <span className="story-card-note">DRAG TO ROTATE <i>—</i> 01 / 03</span>
+                <span className="story-card-note">DRAG TO ROTATE <i>—</i> {activeStory.number} / 03</span>
               </div>
             </div>
 
@@ -467,6 +467,9 @@ function App() {
                 </svg>
                 FOLLOW @FADES.BY.ARO <Arrow diagonal />
               </a>
+              <a className="instagram-booking-link" href={BOOKING} target="_blank" rel="noreferrer">
+                BOOK AN APPOINTMENT <Arrow diagonal />
+              </a>
 
               <div className="instagram-facts">
                 <div><strong>25</strong><span>YEARS OF EXPERIENCE</span></div>
@@ -539,7 +542,7 @@ function App() {
 
         <section className="visit section-cream" id="visit">
           <div className="section-meta" data-reveal>
-            <span>04 — FIND ARO</span>
+            <span>05 — FIND ARO</span>
             <span>12911 SHERMAN WAY</span>
           </div>
 
