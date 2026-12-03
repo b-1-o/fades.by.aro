@@ -232,7 +232,6 @@ a:hover .arrow { transform: translate(3px,-2px); }
 .services-heading { padding: 74px 2.5vw 55px; display: flex; align-items: flex-end; justify-content: space-between; gap: 7vw; }
 .services-heading h2 { margin: 22px 0 0; font: 500 clamp(68px,8.2vw,118px)/.78 var(--serif); letter-spacing: -.06em; }
 .services-heading h2 em { color: var(--gold-light); font-weight: 400; }
-.services-heading > p { max-width: 290px; margin: 0 2vw 6px 0; color: #aaa398; font-size: 11px; line-height: 1.9; }
 .services-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: stretch; gap: clamp(30px,6vw,90px); padding: 0 2.5vw; }
 .services-image { position: relative; min-width: 0; }
 .service-photo { height: 100%; min-height: 490px; }
@@ -367,7 +366,6 @@ a:hover .arrow { transform: translate(3px,-2px); }
   .section-meta { font-size: 6px; }
   .services-heading { padding: 45px 0 30px; align-items: flex-start; flex-direction: column; gap: 18px; }
   .services-heading h2 { font-size: clamp(66px,14vw,100px); }
-  .services-heading > p { max-width: 330px; margin: 0; }
   .services-grid { padding: 0; grid-template-columns: 1fr; gap: 28px; }
   .service-photo { min-height: 280px; height: clamp(280px,67vw,430px); }
   .service-option { min-height: 112px; grid-template-columns: 25px minmax(0,1fr) 55px 56px; gap: 9px; padding: 18px 5px; }
@@ -520,7 +518,7 @@ body { scroll-behavior: smooth; }
 @media (max-width: 899px) {
   .hero-photo-card { box-shadow: 0 25px 55px rgba(0,0,0,.34); }
   .visit-contact a { font-size: 17px; }
-  .hero-description, .services-heading > p, .story-panel-copy p, .appointment-content > p { font-size: 12px; }
+  .hero-description, .story-panel-copy p, .appointment-content > p { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto !important; }
@@ -1753,81 +1751,6 @@ body::before, .photo-grain { display: none !important; }
 .instagram-study-card:not(.instagram-study-card-main) .instagram-study-copy p {
   font-size: 8px;
 }
-.instagram-before-booking {
-  display: grid;
-  grid-template-columns: minmax(250px, .72fr) minmax(0, 1.28fr);
-  gap: clamp(28px, 5vw, 75px);
-  margin: 68px 2.5vw 0;
-  padding: 34px 0 32px;
-  border-top: 1px solid rgba(233,229,220,.16);
-  border-bottom: 1px solid rgba(233,229,220,.16);
-}
-.instagram-before-heading .overline {
-  color: #b8ab8d;
-  font-size: 7px;
-}
-.instagram-before-heading h3 {
-  margin: 17px 0 0;
-  color: #eee9df;
-  font: 500 clamp(32px, 3.5vw, 48px)/.98 var(--serif);
-  letter-spacing: -.045em;
-}
-.instagram-before-heading h3 em { color: #c4ad7e; font-weight: 400; }
-.instagram-before-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-.instagram-before-steps > div { min-width: 0; }
-.instagram-before-steps span {
-  color: #d0bd93;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  line-height: 1.6;
-}
-.instagram-before-steps p {
-  margin: 13px 0 0;
-  color: #aaa494;
-  font-size: 10px;
-  line-height: 1.8;
-}
-.instagram-location-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  margin: 24px 2.5vw 0;
-}
-.instagram-location-bar > span {
-  margin-right: auto;
-  color: #8c897e;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: .14em;
-}
-.instagram-location-bar a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #c8bb9e;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  transition: color .2s ease;
-}
-.instagram-location-bar a:hover { color: #fff; }
-.instagram-location-bar .arrow { width: 12px; height: 12px; }
-.instagram-disclaimer {
-  margin: 21px 2.5vw 0;
-  color: #77776c;
-  font-size: 6px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  line-height: 1.8;
-}
-
 /* Responsive SpotlightCard composition */
 @media (max-width: 1100px) {
   .instagram-profile-panel,
@@ -1837,7 +1760,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-profile-core { gap: 15px; }
   .instagram-study-copy { right: 18px; left: 18px; }
   .instagram-study-copy h3 { font-size: clamp(27px, 3.6vw, 38px); }
-  .instagram-before-booking { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 899px) {
   .instagram-section { padding: 78px 22px 26px; }
@@ -1854,10 +1776,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-profile-panel-content { padding: 28px; }
   .instagram-profile-core { margin: auto 0 24px; padding-top: 42px; }
   .instagram-study-grid { min-height: 570px; }
-  .instagram-before-booking { margin: 48px 0 0; padding: 28px 0; }
-  .instagram-location-bar { margin: 22px 0 0; gap: 16px 20px; }
-  .instagram-location-bar > span { width: 100%; }
-  .instagram-disclaimer { margin: 17px 0 0; }
 }
 @media (max-width: 560px) {
   .instagram-heading h2 { font-size: clamp(58px, 13.2vw, 76px); }
@@ -1885,16 +1803,6 @@ body::before, .photo-grain { display: none !important; }
   .instagram-study-copy h3 { font-size: 38px; }
   .instagram-study-card:not(.instagram-study-card-main) .instagram-study-copy h3 { font-size: 34px; }
   .instagram-study-copy p { font-size: 9px; }
-  .instagram-before-booking { margin-top: 40px; }
-  .instagram-before-steps { grid-template-columns: 1fr; gap: 20px; }
-  .instagram-before-steps > div {
-    display: grid;
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-    gap: 14px;
-  }
-  .instagram-before-steps p { margin: 0; font-size: 9px; }
-  .instagram-location-bar { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .instagram-location-bar > span { margin: 0 0 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .instagram-study-image { transition: none !important; }
@@ -1924,6 +1832,106 @@ body::before, .photo-grain { display: none !important; }
   border-top: 1px solid rgba(233,229,220,.14);
 }
 
+
+
+/* Compact directions card inside The Essentials */
+.services-map-link {
+  width: min(350px, 42%);
+  min-height: 104px;
+  margin: 0 2vw 5px 0;
+  padding: 10px 15px 10px 10px;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid rgba(196,173,126,.34);
+  border-radius: 17px;
+  color: #eee8da;
+  background: linear-gradient(135deg, rgba(196,173,126,.12), rgba(255,255,255,.025));
+  box-shadow: 0 14px 36px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.06);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.services-map-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(211,187,137,.72);
+  background: linear-gradient(135deg, rgba(196,173,126,.18), rgba(255,255,255,.04));
+}
+.services-map-preview {
+  width: 112px;
+  height: 78px;
+  overflow: hidden;
+  border: 1px solid rgba(218,201,164,.18);
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 73% 23%, rgba(196,173,126,.12), transparent 46%),
+    #24251e;
+}
+.services-map-preview svg { display: block; width: 100%; height: 100%; }
+.services-map-preview .map-block {
+  fill: rgba(191,174,137,.12);
+  stroke: rgba(210,194,158,.12);
+  stroke-width: .8;
+}
+.services-map-preview .map-road {
+  stroke: rgba(220,211,190,.24);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.services-map-preview .map-road-diagonal {
+  stroke: rgba(220,211,190,.13);
+  stroke-width: 3;
+}
+.services-map-preview .map-route {
+  stroke: #cbb27d;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 4;
+}
+.services-map-preview .map-pin {
+  fill: #d4bd8b;
+  stroke: #29271f;
+  stroke-width: 1.2;
+}
+.services-map-preview .map-pin-center { fill: #29271f; }
+.services-map-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.services-map-copy strong {
+  color: #d6c08f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.services-map-copy > span {
+  color: #f1eadc;
+  font: 500 16px/1.1 var(--serif);
+  white-space: nowrap;
+}
+.services-map-link > .arrow {
+  width: 15px;
+  height: 15px;
+  color: #d6c08f;
+}
+@media (max-width: 899px) {
+  .services-map-link {
+    width: min(100%, 360px);
+    min-height: 92px;
+    margin: 2px 0 0;
+    grid-template-columns: 100px minmax(0, 1fr) 16px;
+    gap: 13px;
+  }
+  .services-map-preview { width: 100px; height: 70px; }
+  .services-map-copy > span { font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .services-map-link { grid-template-columns: 86px minmax(0, 1fr) 14px; gap: 10px; padding-right: 11px; }
+  .services-map-preview { width: 86px; height: 64px; }
+  .services-map-copy strong { font-size: 8px; }
+  .services-map-copy > span { font-size: 14px; }
+}
 
 /* One global FluxLines layer — subtle, warm and present throughout the page */
 .global-flux-wrap {
