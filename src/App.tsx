@@ -186,7 +186,7 @@ function App() {
           <div className="hero-side-vertical">ARO — MASTER BARBER — NORTH HOLLYWOOD</div>
         </section>
 
-        <div className="scissor-break"><ScissorTransition /><span>THE CRAFT IS IN THE DETAILS</span></div>
+        <div className="scissor-break" data-reveal><ScissorTransition /><span>THE CRAFT IS IN THE DETAILS</span></div>
 
         <section className="approach section-cream" id="approach">
           <div className="section-meta" data-reveal>
@@ -230,7 +230,7 @@ function App() {
           </div>
         </section>
 
-        <div className="scissor-break scissor-break-dark"><ScissorTransition /><span>THE SERVICE, WITHOUT THE NOISE</span></div>
+        <div className="scissor-break scissor-break-dark" data-reveal><ScissorTransition /><span>THE SERVICE, WITHOUT THE NOISE</span></div>
 
         <section className="services section-dark" id="services">
           <div className="section-meta" data-reveal>
