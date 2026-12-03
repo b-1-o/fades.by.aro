@@ -224,7 +224,7 @@ a:hover .arrow { transform: translate(3px,-2px); }
 
 .section-dark { color: var(--paper); background: var(--ink); }
 .section-cream { color: #211e18; background: var(--paper); }
-.services, .visit { padding: 105px var(--site-gutter) 115px; }
+.services { padding: 105px var(--site-gutter) 115px; }
 .section-meta { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line-dark); color: #837b6e; font-size: 7px; font-weight: 700; letter-spacing: .17em; }
 .section-meta span:first-child { color: var(--gold-light); }
 .section-cream .section-meta { border-color: var(--line-light); }
@@ -380,7 +380,6 @@ a:hover .arrow { transform: translate(3px,-2px); }
   .service-option { grid-template-columns: 20px minmax(0,1fr) 44px 48px; gap: 7px; }
   .service-option-main strong { font-size: 22px; }
   .service-option-state { font-size: 5px; }
-  .visit-contact a { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -850,8 +849,6 @@ body::before, .photo-grain { display: none !important; }
   .appointment-content { max-width: 90%; }
   .appointment-content h2 { font-size: clamp(61px, 13vw, 96px); }
   .appointment-seal { right: 5%; bottom: 7%; }
-  .visit-grid { gap: 32px; }
-  .visit-photo { height: 290px; }
   .mobile-booking { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
